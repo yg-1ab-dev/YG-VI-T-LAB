@@ -20,7 +20,6 @@ body{
   min-height:100vh;
 }
 button{font:inherit;cursor:pointer;border:0}
-button:disabled{opacity:.45;cursor:not-allowed}
 header{
   padding:16px max(18px,calc((100vw - 1020px)/2));
   border-bottom:1px solid var(--line);
@@ -32,7 +31,6 @@ header{
 .badge{border:1px solid #42675b;border-radius:99px;padding:6px 12px;color:var(--mint);font-size:11px;white-space:nowrap}
 main{max-width:1020px;margin:auto;padding:22px 16px 64px}
 
-/* Hero & Mastery Meter */
 .hero{
   background:linear-gradient(125deg,#1d4238,#122621);
   border:1px solid #3c6657;border-radius:22px;padding:22px;
@@ -115,7 +113,6 @@ main{max-width:1020px;margin:auto;padding:22px 16px 64px}
 .action{background:var(--mint);color:#10231e;padding:12px 16px;border-radius:12px;font-weight:800}
 .action.secondary{background:#263f38;color:var(--text);border:1px solid #42675b}
 .action.danger{background:#422b29;color:#ffd0c9;border:1px solid #754943}
-.action.small{padding:8px 12px;font-size:12px;border-radius:10px}
 
 .progress{height:8px;background:#263b35;border-radius:20px;overflow:hidden;margin-top:9px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#6bc79c,#c2edc8);width:0%;transition:width .25s}
@@ -140,25 +137,6 @@ main{max-width:1020px;margin:auto;padding:22px 16px 64px}
 .feedback.good{background:#1b4032;color:#c9f4d7}
 .feedback.bad{background:#452c29;color:#ffd2c9}
 .tiny{font-size:12px;color:var(--muted);line-height:1.7}
-
-/* Voice Diagnostic Box */
-.diag-box{
-  background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  padding:18px 20px;margin-top:18px;
-}
-.diag-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.diag-head h3{margin:0;font-size:16px}
-.voice-badge{
-  font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;
-}
-.voice-badge.ok{background:#1e4d38;color:#a7f3d0;border:1px solid #5ad8b4}
-.voice-badge.ng{background:#4d2536;color:#ffc4d6;border:1px solid #e07a9c}
-.diag-summary{margin:10px 0 0;font-size:13px;line-height:1.6;color:#e4def7}
-.diag-log{
-  margin-top:12px;background:#0e0b1f;border:1px solid #493b7a;border-radius:12px;
-  padding:12px;font-size:11.5px;line-height:1.55;color:#d8f5ee;
-  white-space:pre-wrap;overflow-x:auto;max-height:300px;overflow-y:auto;
-}
 
 .lesson-list{display:grid;gap:9px}
 .lesson-row{
@@ -234,7 +212,7 @@ header{
  background:linear-gradient(145deg,#20173f,#3c2a60);
  border:2px solid #ffdc7b;box-shadow:0 0 22px #ffd76e33;
 }
-.mastery-card,.stat,.card,.panel,.diag-box{
+.mastery-card,.stat,.card,.panel{
  background:linear-gradient(145deg,#251d49ed,#171b3bed);
  border:1px solid #66549e;
  box-shadow:0 8px 24px #05031255;
@@ -334,19 +312,27 @@ footer{color:#a99acb}
     <div class="stat"><strong id="weakCount">0</strong><span>要復習（未克服）</span></div>
   </div>
 
-  <!-- 音声現状診断＆誤読防止ステータス -->
-  <div class="diag-box" id="voiceDiagBox">
-    <div class="diag-head">
-      <h3>🩺 ベトナム語音声 現状診断（iPhone / Windows PC 確認用）</h3>
-      <span id="viVoiceBadge" class="voice-badge ng">確認中...</span>
+  <!-- 音声切替＆速度設定 -->
+  <div class="mastery-card" style="margin-top:14px;padding:16px 20px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <label class="tiny" style="display:inline-flex;align-items:center;gap:6px;color:var(--text)">
+          <span>🎙️ ベトナム語音声:</span>
+          <select id="viVoiceSelect" onchange="onVoiceSelectChange(this.value)" style="background:#191336;color:#fff;border:1px solid #7564ad;border-radius:8px;padding:6px 10px;font-size:12px">
+            <option value="">自動選択（vi / vi-VN）</option>
+          </select>
+        </label>
+        <label class="tiny" style="display:inline-flex;align-items:center;gap:6px;color:var(--text)">
+          <span>🐢 再生速度:</span>
+          <select id="viRateSelect" onchange="onRateSelectChange(this.value)" style="background:#191336;color:#fff;border:1px solid #7564ad;border-radius:8px;padding:6px 10px;font-size:12px">
+            <option value="0.72">0.72x（ゆっくり）</option>
+            <option value="0.88" selected>0.88x（標準・学習向け）</option>
+            <option value="1">1.00x（自然）</option>
+          </select>
+        </label>
+      </div>
+      <button class="speak-btn" type="button" onclick="speakText('Anh')">🔊 「Anh」をテスト再生</button>
     </div>
-    <p id="viVoiceSummary" class="diag-summary">端末のベトナム語音声（vi / vi-VN）を確認しています。</p>
-    <div class="actions" style="margin-top:12px">
-      <button class="action small" type="button" onclick="runVoiceDiagnostic(false)">🔍 音声一覧を診断</button>
-      <button class="action secondary small" type="button" onclick="testToneSet()">🎵 声調・短文テスト再生</button>
-      <button class="action secondary small" type="button" onclick="toggleDiagLog()">📄 詳細ログ表示/隠す</button>
-    </div>
-    <pre id="diagLog" class="diag-log hidden"></pre>
   </div>
 
   <!-- WORLD 01 -->
@@ -420,8 +406,10 @@ footer{color:#a99acb}
     <div class="tiny" style="text-align:right;margin-top:6px" id="qcount">1 / 5</div>
     <div class="q-wrap">
       <div class="question" id="question">ma</div>
-      <button id="speakBtn" class="speak-btn hidden" type="button" onclick="speakCurrent()">🔊 発音を聞く</button>
-      <div id="speakNotice" class="tiny" style="text-align:center"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button id="speakBtn" class="speak-btn hidden" type="button" onclick="speakCurrent()">🔊 発音を聞く</button>
+        <button id="speakAltBtn" class="speak-btn hidden" type="button" onclick="speakCurrentAlt()">🔊 比較語も聞く</button>
+      </div>
     </div>
     <div class="subq" id="prompt">正しい意味を選ぼう</div>
     <div class="choices" id="choices"></div>
@@ -463,58 +451,58 @@ const STAGES = [
     id:'w1_letters', world:1, code:'WORLD 01 · STAGE 01', title:'🔤 特殊文字・発音記号の門',
     desc:'ベトナム語特有の母音・子音記号（Ă, Â, Đ, Ê, Ô, Ơ, Ưなど）を見極める。', xp:10,
     items:[
-      {id:'l1', q:'Đ / đ', speak:'đ', sub:'この子音の発音の特徴は？', a:'英語のDに近い破裂音（舌先を歯茎につける）', opts:['英語のDに近い破裂音（舌先を歯茎につける）','英語のZに近い摩擦音','無音で発音しない','英語のRのように巻き舌にする'], note:'D（バーなし）は北部でZ音、Đ（バーあり）ははっきりしたD音です。'},
-      {id:'l2', q:'Ă / ă', speak:'ă', sub:'この母音の発音の特徴は？', a:'口を横に広げ、短く鋭く「ア」', opts:['口を横に広げ、短く鋭く「ア」','口を縦に大きく開けて長く「アー」','口をすぼめて「オー」','口を「イ」の形にして「ウー」'], note:'上のブレヴェ記号（˘）は「短く発音する」目印です。'},
-      {id:'l3', q:'Â / â', speak:'â', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、短くこもった「ア」', opts:['口をあまり開けず、短くこもった「ア」','口をめいっぱい開けて「アー」','日本語の「エー」と全く同じ','唇を突き出して「ウー」'], note:'サーカムフレックス（ˆ）がつくと口を狭めて短く発音します。'},
-      {id:'l4', q:'Ê / ê', speak:'ê', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、緊張させて長めに「エー」', opts:['口をあまり開けず、緊張させて長めに「エー」','口を横に大きく開いて「エー」','短く「イ」と発音する','口をすぼめて「オー」'], note:'Eよりも口を狭め、日本語の「エ」より少し「イ」寄りの響きになります。'},
-      {id:'l5', q:'Ô / ô', speak:'ô', sub:'この母音の発音の特徴は？', a:'口を軽くすぼめ、長めに「オー」', opts:['口を軽くすぼめ、長めに「オー」','口を縦に大きく開けて「オー」','口を横に引いて「オー」','短く「ウ」と発音する'], note:'Oは口を大きく開け、Ôは口をすぼめて発音します。'},
-      {id:'l6', q:'Ơ / ơ', speak:'ơ', sub:'この母音の発音の特徴は？', a:'口を軽く開けて横に引き、長めに「オー（曖昧母音）」', opts:['口を軽く開けて横に引き、長めに「オー（曖昧母音）」','口を丸くすぼめて「オー」','口を大きく開けて「アー」','舌を巻いて「アー」'], note:'右上のヒゲ（horn）は唇を丸めない合図です。'},
-      {id:'l7', q:'Ư / ư', speak:'ư', sub:'この母音の発音の特徴は？', a:'口を「イ」の形に横に引いたまま「ウー」', opts:['口を「イ」の形に横に引いたまま「ウー」','口をぎゅっとすぼめて「ウー」','口を大きく開けて「オー」','短く「イ」と発音する'], note:'ベトナム語特有の非円唇母音。笑顔の口で「ウ」と言うと近い音になります。'},
-      {id:'l8', q:'Nh / nh（語頭・語末）', speak:'nhà', sub:'子音「nh」の発音のポイントは？', a:'日本語の「ニャ行」に近い硬口蓋鼻音', opts:['日本語の「ニャ行」に近い硬口蓋鼻音','英語のHと同じ息だけの音','英語のNと全く同じ音','巻き舌のRの音'], note:'nhà（家）は「ニャー」、anh（兄）の語末nhは舌先を下に下げて鼻に抜きます。'},
-      {id:'l9', q:'Ng / ngh（語頭）', speak:'nghe', speakText:'nghe', sub:'語頭の「ng / ngh」の発音は？', a:'日本語の「ガ行（鼻濁音）」の構えで発音', opts:['日本語の「ガ行（鼻濁音）」の構えで発音','英語のNと同じ音','日本語の「ナ行」と同じ','発音せず黙字になる'], note:'e, ê, i の前では必ず「ngh」と綴ります（例：nghe 聞く）。'},
-      {id:'l10', q:'Tr / tr vs Ch / ch', speak:'trà', sub:'北部標準語における「tr」と「ch」の扱いは？', a:'どちらも「チャ行」に近い音で発音されることが多い', opts:['どちらも「チャ行」に近い音で発音されることが多い','trは「タ」、chは「カ」と発音する','trは英語のR、chは英語のKと同じ','どちらも「サ行」で発音する'], note:'中部（ダナン）や南部ではtrを少し巻き舌気味に区別して発音します。'}
+      {id:'l1', q:'Đ / đ', speak:'đi', speakAlt:'đ đi', sub:'この子音の発音の特徴は？', a:'英語のDに近い破裂音（舌先を歯茎につける）', opts:['英語のDに近い破裂音（舌先を歯茎につける）','英語のZに近い摩擦音','無音で発音しない','英語のRのように巻き舌にする'], note:'D（バーなし）は北部でZ音、Đ（バーあり）ははっきりしたD音です。'},
+      {id:'l2', q:'Ă / ă', speak:'ăn', speakAlt:'ăn ă', sub:'この母音の発音の特徴は？', a:'口を横に広げ、短く鋭く「ア」', opts:['口を横に広げ、短く鋭く「ア」','口を縦に大きく開けて長く「アー」','口をすぼめて「オー」','口を「イ」の形にして「ウー」'], note:'上のブレヴェ記号（˘）は「短く発音する」目印です。'},
+      {id:'l3', q:'Â / â', speak:'âm', speakAlt:'âm â', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、短くこもった「ア」', opts:['口をあまり開けず、短くこもった「ア」','口をめいっぱい開けて「アー」','日本語の「エー」と全く同じ','唇を突き出して「ウー」'], note:'サーカムフレックス（ˆ）がつくと口を狭めて短く発音します。'},
+      {id:'l4', q:'Ê / ê', speak:'êm', speakAlt:'êm ê', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、緊張させて長めに「エー」', opts:['口をあまり開けず、緊張させて長めに「エー」','口を横に大きく開いて「エー」','短く「イ」と発音する','口をすぼめて「オー」'], note:'Eよりも口を狭め、日本語の「エ」より少し「イ」寄りの響きになります。'},
+      {id:'l5', q:'Ô / ô', speak:'ô tô', speakAlt:'ô tô', sub:'この母音の発音の特徴は？', a:'口を軽くすぼめ、長めに「オー」', opts:['口を軽くすぼめ、長めに「オー」','口を縦に大きく開けて「オー」','口を横に引いて「オー」','短く「ウ」と発音する'], note:'Oは口を大きく開け、Ôは口をすぼめて発音します。'},
+      {id:'l6', q:'Ơ / ơ', speak:'ơi', speakAlt:'ơi ơ', sub:'この母音の発音の特徴は？', a:'口を軽く開けて横に引き、長めに「オー（曖昧母音）」', opts:['口を軽く開けて横に引き、長めに「オー（曖昧母音）」','口を丸くすぼめて「オー」','口を大きく開けて「アー」','舌を巻いて「アー」'], note:'右上のヒゲ（horn）は唇を丸めない合図です。'},
+      {id:'l7', q:'Ư / ư', speak:'ư', speakAlt:'tư ư', sub:'この母音の発音の特徴は？', a:'口を「イ」の形に横に引いたまま「ウー」', opts:['口を「イ」の形に横に引いたまま「ウー」','口をぎゅっとすぼめて「ウー」','口を大きく開けて「オー」','短く「イ」と発音する'], note:'ベトナム語特有の非円唇母音。笑顔の口で「ウ」と言うと近い音になります。'},
+      {id:'l8', q:'Nh / nh（語頭・語末）', speak:'nhà', speakAlt:'nhà anh', sub:'子音「nh」の発音のポイントは？', a:'日本語の「ニャ行」に近い硬口蓋鼻音', opts:['日本語の「ニャ行」に近い硬口蓋鼻音','英語のHと同じ息だけの音','英語のNと全く同じ音','巻き舌のRの音'], note:'nhà（家）は「ニャー」、anh（兄）の語末nhは舌先を下に下げて鼻に抜きます。'},
+      {id:'l9', q:'Ng / ngh（語頭）', speak:'nghe', speakAlt:'nghe', sub:'語頭の「ng / ngh」の発音は？', a:'日本語の「ガ行（鼻濁音）」の構えで発音', opts:['日本語の「ガ行（鼻濁音）」の構えで発音','英語のNと同じ音','日本語の「ナ行」と同じ','発音せず黙字になる'], note:'e, ê, i の前では必ず「ngh」と綴ります（例：nghe 聞く）。'},
+      {id:'l10', q:'Tr / tr vs Ch / ch', speak:'trà', speakAlt:'chanh', sub:'北部標準語における「tr」と「ch」の扱いは？', a:'どちらも「チャ行」に近い音で発音されることが多い', opts:['どちらも「チャ行」に近い音で発音されることが多い','trは「タ」、chは「カ」と発音する','trは英語のR、chは英語のKと同じ','どちらも「サ行」で発音する'], note:'中部（ダナン）や南部ではtrを少し巻き舌気味に区別して発音します。'}
     ]
   },
   {
     id:'w1_tones', world:1, code:'WORLD 01 · STAGE 02', title:'🎵 6声調の完全識別',
     desc:'意味を180度変える6つの声調（ngang, huyền, sắc, hỏi, ngã, nặng）を極める。', xp:15,
     items:[
-      {id:'t1', q:'ma (→)', speak:'ma', sub:'記号なしの平らな声調の名前は？', a:'ngang（平声）', opts:['ngang（平声）','huyền（玄声）','sắc（鋭声）','nặng（重声）'], note:'高めからまっすぐ平らに伸ばします。「ma」はお化けの意味。'},
-      {id:'t2', q:'mà (↘)', speak:'mà', sub:'左下がりの記号（`）がつく声調は？', a:'huyền（玄声）', opts:['huyền（玄声）','sắc（鋭声）','hỏi（問声）','ngã（跌声）'], note:'力を抜いて低くゆっくり下降させます。「mà」は「しかし・〜なのに」。'},
-      {id:'t3', q:'má (↗)', speak:'má', sub:'右上がりの記号（´）がつく声調は？', a:'sắc（鋭声）', opts:['sắc（鋭声）','huyền（玄声）','ngang（平声）','hỏi（問声）'], note:'一気に高く鋭く上げます。南部では「お母さん」、北部では「頬」。'},
-      {id:'t4', q:'mả (↘↗)', speak:'mả', sub:'フック記号（̉）がつく声調は？', a:'hỏi（問声）', opts:['hỏi（問声）','ngã（跌声）','nặng（重声）','sắc（鋭声）'], note:'低く沈んでから少し跳ね上げます。「mả」はお墓の意味。'},
-      {id:'t5', q:'mã (↗ˀ↗)', speak:'mã', sub:'波線記号（˜）がつく声調は？', a:'ngã（跌声）', opts:['ngã（跌声）','hỏi（問声）','huyền（玄声）','ngang（平声）'], note:'上昇途中で喉を一度ギュッと詰まらせてから再び上げます。「mã」は馬・コード。'},
-      {id:'t6', q:'mạ (↓)', speak:'mạ', sub:'文字の下に点（.）がつく声調は？', a:'nặng（重声）', opts:['nặng（重声）','huyền（玄声）','hỏi（問声）','sắc（鋭声）'], note:'最初から低く、喉を閉じて短くピタッと止めます。「mạ」は稲の苗。'},
-      {id:'t7', q:'bán vs bàn', speak:'bán', sub:'「売る」を意味するのはどっち？', a:'bán（sắc：上昇声調）', opts:['bán（sắc：上昇声調）','bàn（huyền：下降声調）','bạn（nặng：重声調）','ban（ngang：平声調）'], note:'bán＝売る、bàn＝机、bạn＝友人。声調ひとつで全く別の単語になります。'},
-      {id:'t8', q:'mẹ vs mẻ', speak:'mẹ', sub:'「お母さん」を意味するのはどっち？', a:'mẹ（nặng：下に点）', opts:['mẹ（nặng：下に点）','mẻ（hỏi：上にフック）','mè（huyền：左下がり）','me（ngang：記号なし）'], note:'mẹ＝母、mẻ＝麹、mè＝ゴマ、me＝タマリンド。'},
-      {id:'t9', q:'ngủ vs ngũ', speak:'ngủ', sub:'「寝る」を意味するのはどっち？', a:'ngủ（hỏi：問声）', opts:['ngủ（hỏi：問声）','ngũ（ngã：跌声）','ngu（ngang：平声）','ngụ（nặng：重声）'], note:'ngủ＝寝る、ngũ＝五（漢越語）、ngu＝愚かな。'},
-      {id:'t10', q:'声調記号をつける位置のルール', speak:'hòa', sub:'二重母音「oa / uy」などの声調記号の位置（新正書法）は？', a:'主母音（後ろの母音：hòa, thủy など）につけることが多い', opts:['主母音（後ろの母音：hòa, thủy など）につけることが多い','必ず最初の子音の上につける','単語の一番最後の文字につける','声調記号は省略してもよい'], note:'教科書や公文書では hòa / hoà の両表記が見られますが、発音は同じです。'}
+      {id:'t1', q:'ma (→)', speak:'ma', speakAlt:'ma', sub:'記号なしの平らな声調の名前は？', a:'ngang（平声）', opts:['ngang（平声）','huyền（玄声）','sắc（鋭声）','nặng（重声）'], note:'高めからまっすぐ平らに伸ばします。「ma」はお化けの意味。'},
+      {id:'t2', q:'mà (↘)', speak:'mà', speakAlt:'mà', sub:'左下がりの記号（`）がつく声調は？', a:'huyền（玄声）', opts:['huyền（玄声）','sắc（鋭声）','hỏi（問声）','ngã（跌声）'], note:'力を抜いて低くゆっくり下降させます。「mà」は「しかし・〜なのに」。'},
+      {id:'t3', q:'má (↗)', speak:'má', speakAlt:'má', sub:'右上がりの記号（´）がつく声調は？', a:'sắc（鋭声）', opts:['sắc（鋭声）','huyền（玄声）','ngang（平声）','hỏi（問声）'], note:'一気に高く鋭く上げます。南部では「お母さん」、北部では「頬」。'},
+      {id:'t4', q:'mả (↘↗)', speak:'mả', speakAlt:'mả', sub:'フック記号（̉）がつく声調は？', a:'hỏi（問声）', opts:['hỏi（問声）','ngã（跌声）','nặng（重声）','sắc（鋭声）'], note:'低く沈んでから少し跳ね上げます。「mả」はお墓の意味。'},
+      {id:'t5', q:'mã (↗ˀ↗)', speak:'mã', speakAlt:'mã', sub:'波線記号（˜）がつく声調は？', a:'ngã（跌声）', opts:['ngã（跌声）','hỏi（問声）','huyền（玄声）','ngang（平声）'], note:'上昇途中で喉を一度ギュッと詰まらせてから再び上げます。「mã」は馬・コード。'},
+      {id:'t6', q:'mạ (↓)', speak:'mạ', speakAlt:'mạ', sub:'文字の下に点（.）がつく声調は？', a:'nặng（重声）', opts:['nặng（重声）','huyền（玄声）','hỏi（問声）','sắc（鋭声）'], note:'最初から低く、喉を閉じて短くピタッと止めます。「mạ」は稲の苗。'},
+      {id:'t7', q:'bán vs bàn', speak:'bán', speakAlt:'bàn', sub:'「売る」を意味するのはどっち？', a:'bán（sắc：上昇声調）', opts:['bán（sắc：上昇声調）','bàn（huyền：下降声調）','bạn（nặng：重声）','ban（ngang：平声調）'], note:'bán＝売る、bàn＝机、bạn＝友人。声調ひとつで全く別の単語になります。'},
+      {id:'t8', q:'mẹ vs mẻ', speak:'mẹ', speakAlt:'mẻ', sub:'「お母さん」を意味するのはどっち？', a:'mẹ（nặng：下に点）', opts:['mẹ（nặng：下に点）','mẻ（hỏi：上にフック）','mè（huyền：左下がり）','me（ngang：記号なし）'], note:'mẹ＝母、mẻ＝麹、mè＝ゴマ、me＝タマリンド。'},
+      {id:'t9', q:'ngủ vs ngũ', speak:'ngủ', speakAlt:'ngũ', sub:'「寝る」を意味するのはどっち？', a:'ngủ（hỏi：問声）', opts:['ngủ（hỏi：問声）','ngũ（ngã：跌声）','ngu（ngang：平声）','ngụ（nặng：重声）'], note:'ngủ＝寝る、ngũ＝五（漢越語）、ngu＝愚かな。'},
+      {id:'t10', q:'声調記号をつける位置のルール', speak:'hòa', speakAlt:'thủy', sub:'二重母音「oa / uy」などの声調記号の位置（新正書法）は？', a:'主母音（後ろの母音：hòa, thủy など）につけることが多い', opts:['主母音（後ろの母音：hòa, thủy など）につけることが多い','必ず最初の子音の上につける','単語の一番最後の文字につける','声調記号は省略してもよい'], note:'教科書や公文書では hòa / hoà の両表記が見られますが、発音は同じです。'}
     ]
   },
   {
     id:'w1_core_vocab', world:1, code:'WORLD 01 · STAGE 03', title:'📖 必須基礎語彙・人称代名詞（25語）',
     desc:'ベトナム語会話の要「相手との関係で変わる人称」と基本動詞・形容詞を完全網羅。', xp:15,
     items:[
-      {id:'v1', q:'anh / chị', speak:'anh', sub:'自分より少し年上の男性／女性への呼びかけは？', a:'年上男性＝anh ／ 年上女性＝chị', opts:['年上男性＝anh ／ 年上女性＝chị','年上男性＝em ／ 年上女性＝cô','年上男性＝ông ／ 年上女性＝bà','どちらも tôi だけで呼ぶ'], note:'カフェ店員や初対面の相手にも年齢感に合わせて anh / chị / em を使います。'},
-      {id:'v2', q:'em', speak:'em', sub:'「em」を使う適切な相手は？', a:'自分より年下の相手（男女共通）または恋人同士', opts:['自分より年下の相手（男女共通）または恋人同士','自分より年上の男性のみ','祖父母世代の高齢者','初対面の上司'], note:'年下に対しては自分が anh/chị になり、相手を em と呼びます。'},
-      {id:'v3', q:'được', speak:'được', sub:'動詞の後ろにつく「được」の基本イメージは？', a:'「〜できる・可能・OKである」', opts:['「〜できる・可能・OKである」','「〜してはいけない・禁止」','「〜したことがある（経験）」','「〜するつもりだ（未来）」'], note:'例：Ăn được（食べられる）、Được không?（いいですか？）。'},
-      {id:'v4', q:'rồi', speak:'rồi', sub:'文末につく「rồi」の意味は？', a:'「もう〜した（完了・変化）」', opts:['「もう〜した（完了・変化）」','「まだ〜していない」','「たぶん〜だろう」','「〜しないでください」'], note:'例：Tôi ăn rồi.（もう食べました）。否定の「まだ」は chưa を使います。'},
-      {id:'v5', q:'chưa', speak:'chưa', sub:'文末の疑問「... chưa?」の意味は？', a:'「もう〜しましたか？（まだですか？）」', opts:['「もう〜しましたか？（まだですか？）」','「なぜ〜したのですか？」','「どこで〜しますか？」','「いくらですか？」'], note:'例：Bạn ăn cơm chưa?（もうご飯食べましたか？）は定番の挨拶です。'},
-      {id:'v6', q:'đang', speak:'đang', sub:'動詞の前に置く「đang」の働きは？', a:'「今〜しているところだ（進行形）」', opts:['「今〜しているところだ（進行形）」','「かつて〜していた（過去）」','「必ず〜する（義務）」','「〜し終わった（完了）」'], note:'例：Tôi đang học tiếng Việt.（私は今ベトナム語を勉強しています）。'},
-      {id:'v7', q:'sẽ', speak:'sẽ', sub:'動詞の前に置く「sẽ」の働きは？', a:'「これから〜するつもりだ・〜だろう（未来）」', opts:['「これから〜するつもりだ・〜だろう（未来）」','「すでに〜した（過去）」','「〜できない（不可能）」','「〜したばかりだ」'], note:'例：Tháng 1 năm sau tôi sẽ đi Đà Nẵng.（来年1月にダナンへ行きます）。'},
-      {id:'v8', q:'muốn', speak:'muốn', sub:'「muốn + 動詞」の意味は？', a:'「〜したい（願望）」', opts:['「〜したい（願望）」','「〜しなければならない（義務）」','「〜すべきだ（助言）」','「〜し終える」'], note:'例：Tôi muốn sống ở Đà Nẵng.（私はダナンに住みたいです）。'},
-      {id:'v9', q:'cần', speak:'cần', sub:'「cần」の意味は？', a:'「必要とする・〜する必要がある」', opts:['「必要とする・〜する必要がある」','「嫌いである」','「忘れる」','「急ぐ」'], note:'例：Tôi cần Wi-Fi mạnh.（強いWi-Fiが必要です）。'},
-      {id:'v10', q:'biết', speak:'biết', sub:'「biết」の意味は？', a:'「知っている・（習得して）できる」', opts:['「知っている・（習得して）できる」','「買う」','「食べる」','「歩く」'], note:'Không biết（知りません）、Biết rồi（わかりました）。'},
-      {id:'v11', q:'hiểu', speak:'hiểu', sub:'「hiểu」の意味は？', a:'「理解する・わかる」', opts:['「理解する・わかる」','「教える」','「質問する」','「予約する」'], note:'Anh hiểu không?（わかりますか？）→ Tôi hiểu rồi.（理解しました）。'},
-      {id:'v12', q:'nói', speak:'nói', sub:'「nói」の意味は？', a:'「話す・言う」', opts:['「話す・言う」','「聞く」','「書く」','「読む」'], note:'Nói tiếng Việt（ベトナム語を話す）、Nói chậm thôi（ゆっくり話してください）。'},
-      {id:'v13', q:'nghe', speak:'nghe', sub:'「nghe」の意味は？', a:'「聞く・聴く」', opts:['「聞く・聴く」','「見る」','「嗅ぐ」','「触る」'], note:'Nghe rõ không?（はっきり聞こえますか？）。'},
-      {id:'v14', q:'đắt / mắc', speak:'đắt', sub:'値段が「高い」を表す言葉は？（北部／南部・中部）', a:'北部＝đắt ／ 南部・中部＝mắc', opts:['北部＝đắt ／ 南部・中部＝mắc','どちらも rẻ','どちらも lớn','どちらも nặng'], note:'ダナン（中部）やホーチミンでは「mắc quá!（高すぎる！）」がよく使われます。'},
-      {id:'v15', q:'rẻ', speak:'rẻ', sub:'「rẻ」の意味は？', a:'「（値段が）安い」', opts:['「（値段が）安い」','「重い」','「遠い」','「難しい」'], note:'Rẻ quá!（すごく安い！）。'},
-      {id:'v16', q:'gần / xa', speak:'gần', sub:'距離を表す「gần」と「xa」の意味は？', a:'gần＝近い ／ xa＝遠い', opts:['gần＝近い ／ xa＝遠い','gần＝速い ／ xa＝遅い','gần＝広い ／ xa＝狭い','gần＝新しい ／ xa＝古い'], note:'Gần biển（海の近く）、Không xa lắm（それほど遠くない）。'},
-      {id:'v17', q:'nóng / lạnh', speak:'nóng', sub:'気温や飲み物の「nóng」と「lạnh」は？', a:'nóng＝暑い・熱い ／ lạnh＝寒い・冷たい', opts:['nóng＝暑い・熱い ／ lạnh＝寒い・冷たい','nóng＝甘い ／ lạnh＝辛い','nóng＝明るい ／ lạnh＝暗い','nóng＝多い ／ lạnh＝少ない'], note:'Cà phê nóng（ホットコーヒー）、Nước lạnh（冷たい水）。'},
-      {id:'v18', q:'ngon', speak:'ngon', sub:'食事の感想で最も使う「ngon」の意味は？', a:'「おいしい」', opts:['「おいしい」','「まずい」','「辛い」','「満腹だ」'], note:'Ngon quá!（めっちゃおいしい！）、Ăn ngon miệng nhé（召し上がれ）。'},
-      {id:'v19', q:'bận / rảnh', speak:'rảnh', sub:'予定を表す「bận」と「rảnh」は？', a:'bận＝忙しい ／ rảnh＝暇だ・時間が空いている', opts:['bận＝忙しい ／ rảnh＝暇だ・時間が空いている','bận＝眠い ／ rảnh＝元気だ','bận＝高い ／ rảnh＝低い','bận＝難しい ／ rảnh＝簡単だ'], note:'Hôm nay em có rảnh không?（今日時間ある？）。'},
-      {id:'v20', q:'mệt / khỏe', speak:'khỏe', sub:'体調を表す「mệt」と「khỏe」は？', a:'mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ', opts:['mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ','mệt＝嬉しい ／ khỏe＝悲しい','mệt＝暑い ／ khỏe＝涼しい','mệt＝空腹 ／ khỏe＝満腹'], note:'Anh có khỏe không?（お元気ですか？）→ Tôi khỏe.（元気です）。'},
+      {id:'v1', q:'anh / chị', speak:'anh', speakAlt:'chị', sub:'自分より少し年上の男性／女性への呼びかけは？', a:'年上男性＝anh ／ 年上女性＝chị', opts:['年上男性＝anh ／ 年上女性＝chị','年上男性＝em ／ 年上女性＝cô','年上男性＝ông ／ 年上女性＝bà','どちらも tôi だけで呼ぶ'], note:'カフェ店員や初対面の相手にも年齢感に合わせて anh / chị / em を使います。'},
+      {id:'v2', q:'em', speak:'em', speakAlt:'em', sub:'「em」を使う適切な相手は？', a:'自分より年下の相手（男女共通）または恋人同士', opts:['自分より年下の相手（男女共通）または恋人同士','自分より年上の男性のみ','祖父母世代の高齢者','初対面の上司'], note:'年下に対しては自分が anh/chị になり、相手を em と呼びます。'},
+      {id:'v3', q:'được', speak:'được', speakAlt:'được', sub:'動詞の後ろにつく「được」の基本イメージは？', a:'「〜できる・可能・OKである」', opts:['「〜できる・可能・OKである」','「〜してはいけない・禁止」','「〜したことがある（経験）」','「〜するつもりだ（未来）」'], note:'例：Ăn được（食べられる）、Được không?（いいですか？）。'},
+      {id:'v4', q:'rồi', speak:'rồi', speakAlt:'rồi', sub:'文末につく「rồi」の意味は？', a:'「もう〜した（完了・変化）」', opts:['「もう〜した（完了・変化）」','「まだ〜していない」','「たぶん〜だろう」','「〜しないでください」'], note:'例：Tôi ăn rồi.（もう食べました）。否定の「まだ」は chưa を使います。'},
+      {id:'v5', q:'chưa', speak:'chưa', speakAlt:'chưa', sub:'文末の疑問「... chưa?」の意味は？', a:'「もう〜しましたか？（まだですか？）」', opts:['「もう〜しましたか？（まだですか？）」','「なぜ〜したのですか？」','「どこで〜しますか？」','「いくらですか？」'], note:'例：Bạn ăn cơm chưa?（もうご飯食べましたか？）は定番の挨拶です。'},
+      {id:'v6', q:'đang', speak:'đang', speakAlt:'đang', sub:'動詞の前に置く「đang」の働きは？', a:'「今〜しているところだ（進行形）」', opts:['「今〜しているところだ（進行形）」','「かつて〜していた（過去）」','「必ず〜する（義務）」','「〜し終わった（完了）」'], note:'例：Tôi đang học tiếng Việt.（私は今ベトナム語を勉強しています）。'},
+      {id:'v7', q:'sẽ', speak:'sẽ', speakAlt:'sẽ', sub:'動詞の前に置く「sẽ」の働きは？', a:'「これから〜するつもりだ・〜だろう（未来）」', opts:['「これから〜するつもりだ・〜だろう（未来）」','「すでに〜した（過去）」','「〜できない（不可能）」','「〜したばかりだ」'], note:'例：Tháng 1 năm sau tôi sẽ đi Đà Nẵng.（来年1月にダナンへ行きます）。'},
+      {id:'v8', q:'muốn', speak:'muốn', speakAlt:'muốn', sub:'「muốn + 動詞」の意味は？', a:'「〜したい（願望）」', opts:['「〜したい（願望）」','「〜しなければならない（義務）」','「〜すべきだ（助言）」','「〜し終える」'], note:'例：Tôi muốn sống ở Đà Nẵng.（私はダナンに住みたいです）。'},
+      {id:'v9', q:'cần', speak:'cần', speakAlt:'cần', sub:'「cần」の意味は？', a:'「必要とする・〜する必要がある」', opts:['「必要とする・〜する必要がある」','「嫌いである」','「忘れる」','「急ぐ」'], note:'例：Tôi cần Wi-Fi mạnh.（強いWi-Fiが必要です）。'},
+      {id:'v10', q:'biết', speak:'biết', speakAlt:'biết', sub:'「biết」の意味は？', a:'「知っている・（習得して）できる」', opts:['「知っている・（習得して）できる」','「買う」','「食べる」','「歩く」'], note:'Không biết（知りません）、Biết rồi（わかりました）。'},
+      {id:'v11', q:'hiểu', speak:'hiểu', speakAlt:'hiểu', sub:'「hiểu」の意味は？', a:'「理解する・わかる」', opts:['「理解する・わかる」','「教える」','「質問する」','「予約する」'], note:'Anh hiểu không?（わかりますか？）→ Tôi hiểu rồi.（理解しました）。'},
+      {id:'v12', q:'nói', speak:'nói', speakAlt:'nói', sub:'「nói」の意味は？', a:'「話す・言う」', opts:['「話す・言う」','「聞く」','「書く」','「読む」'], note:'Nói tiếng Việt（ベトナム語を話す）、Nói chậm thôi（ゆっくり話してください）。'},
+      {id:'v13', q:'nghe', speak:'nghe', speakAlt:'nghe', sub:'「nghe」の意味は？', a:'「聞く・聴く」', opts:['「聞く・聴く」','「見る」','「嗅ぐ」','「触る」'], note:'Nghe rõ không?（はっきり聞こえますか？）。'},
+      {id:'v14', q:'đắt / mắc', speak:'đắt', speakAlt:'mắc', sub:'値段が「高い」を表す言葉は？（北部／南部・中部）', a:'北部＝đắt ／ 南部・中部＝mắc', opts:['北部＝đắt ／ 南部・中部＝mắc','どちらも rẻ','どちらも lớn','どちらも nặng'], note:'ダナン（中部）やホーチミンでは「mắc quá!（高すぎる！）」がよく使われます。'},
+      {id:'v15', q:'rẻ', speak:'rẻ', speakAlt:'rẻ quá', sub:'「rẻ」の意味は？', a:'「（値段が）安い」', opts:['「（値段が）安い」','「重い」','「遠い」','「難しい」'], note:'Rẻ quá!（すごく安い！）。'},
+      {id:'v16', q:'gần / xa', speak:'gần', speakAlt:'xa', sub:'距離を表す「gần」と「xa」の意味は？', a:'gần＝近い ／ xa＝遠い', opts:['gần＝近い ／ xa＝遠い','gần＝速い ／ xa＝遅い','gần＝広い ／ xa＝狭い','gần＝新しい ／ xa＝古い'], note:'Gần biển（海の近く）、Không xa lắm（それほど遠くない）。'},
+      {id:'v17', q:'nóng / lạnh', speak:'nóng', speakAlt:'lạnh', sub:'気温や飲み物の「nóng」と「lạnh」は？', a:'nóng＝暑い・熱い ／ lạnh＝寒い・冷たい', opts:['nóng＝暑い・熱い ／ lạnh＝寒い・冷たい','nóng＝甘い ／ lạnh＝辛い','nóng＝明るい ／ lạnh＝暗い','nóng＝多い ／ lạnh＝少ない'], note:'Cà phê nóng（ホットコーヒー）、Nước lạnh（冷たい水）。'},
+      {id:'v18', q:'ngon', speak:'ngon', speakAlt:'ngon quá', sub:'食事の感想で最も使う「ngon」の意味は？', a:'「おいしい」', opts:['「おいしい」','「まずい」','「辛い」','「満腹だ」'], note:'Ngon quá!（めっちゃおいしい！）、Ăn ngon miệng nhé（召し上がれ）。'},
+      {id:'v19', q:'bận / rảnh', speak:'rảnh', speakAlt:'bận', sub:'予定を表す「bận」と「rảnh」は？', a:'bận＝忙しい ／ rảnh＝暇だ・時間が空いている', opts:['bận＝忙しい ／ rảnh＝暇だ・時間が空いている','bận＝眠い ／ rảnh＝元気だ','bận＝高い ／ rảnh＝低い','bận＝難しい ／ rảnh＝簡単だ'], note:'Hôm nay em có rảnh không?（今日時間ある？）。'},
+      {id:'v20', q:'mệt / khỏe', speak:'khỏe', speakAlt:'mệt', sub:'体調を表す「mệt」と「khỏe」は？', a:'mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ', opts:['mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ','mệt＝嬉しい ／ khỏe＝悲しい','mệt＝暑い ／ khỏe＝涼しい','mệt＝空腹 ／ khỏe＝満腹'], note:'Anh có khỏe không?（お元気ですか？）→ Tôi khỏe.（元気です）。'},
       {id:'v21', q:'hôm nay / ngày mai / hôm qua', speak:'hôm nay', sub:'時間の言葉の正しい組み合わせは？', a:'hôm nay＝今日 ／ ngày mai＝明日 ／ hôm qua＝昨日', opts:['hôm nay＝今日 ／ ngày mai＝明日 ／ hôm qua＝昨日','hôm nay＝明日 ／ ngày mai＝昨日 ／ hôm qua＝今日','hôm nay＝今年 ／ ngày mai＝来年 ／ hôm qua＝去年','hôm nay＝朝 ／ ngày mai＝昼 ／ hôm qua＝夜'], note:'Hẹn gặp lại ngày mai（また明日会いましょう）。'},
       {id:'v22', q:'bao nhiêu', speak:'bao nhiêu', sub:'疑問詞「bao nhiêu」の使い方は？', a:'「いくら・いくつ（数量や値段を尋ねる）」', opts:['「いくら・いくつ（数量や値段を尋ねる）」','「どこへ行くか」','「誰と会うか」','「なぜそうなのか」'], note:'Cái này bao nhiêu tiền?（これはいくらですか？）。'},
       {id:'v23', q:'ở đâu', speak:'ở đâu', sub:'疑問詞「ở đâu」の意味は？', a:'「どこに・どこで」', opts:['「どこに・どこで」','「いつ」','「どうやって」','「どのくらい」'], note:'Nhà vệ sinh ở đâu?（トイレはどこですか？）。'},
@@ -605,7 +593,7 @@ const STAGES = [
       {id:'a4', q:'phát triển bền vững', speak:'phát triển bền vững', sub:'ニュースや経済記事の頻出語「phát triển bền vững」の意味は？', a:'持続可能な発展（サステナブルな成長）', opts:['持続可能な発展（サステナブルな成長）','急速なインフレ','人口減少対策','伝統文化の保護'], note:'phát triển＝発展する、bền vững＝堅固な・持続可能な。'},
       {id:'a5', q:'môi trường sống', speak:'môi trường sống', sub:'「môi trường sống」の意味は？', a:'生活環境・居住環境', opts:['生活環境・居住環境','自然災害','交通渋滞','気候変動'], note:'Đà Nẵng có môi trường sống rất tốt.（ダナンは生活環境がとても良い）。'},
       {id:'a6', q:'văn hóa / phong tục tập quán', speak:'phong tục tập quán', sub:'「phong tục tập quán」の意味は？', a:'風俗・習慣・しきたり', opts:['風俗・習慣・しきたり','観光名所','郷土料理','歴史的建造物'], note:'tập quán＝慣習。テト（旧正月）や地域のマナーを語る際に使います。'},
-      {id:'a7', q:'hiệu quả / năng suất', speak:'hiệu quả', sub:'仕事や学習の「hiệu quả」と「năng suất」の意味は？', a:'hiệu quả＝効果・効率 ／ năng suất＝生産性', opts:['hiệu quả＝効果・効率 ／ năng suất＝生産性','hiệu quả＝予算 ／ năng suất＝利益','hiệu quả＝納期 ／ năng suất＝品質','hiệu quả＝リスク ／ năng suất＝損失'], note:'học tập hiệu quả（効率的に学習する）、tăng năng suất（生産性を上げる）。'},
+      {id:'a7', q:'hiệu quả / năng suất', speak:'hiệu quả', sub:'仕事や学習の「hiệu quả」と「năng suất」の意味は？', a:'hiệu quả＝効果・効率 ／ năng suất＝生産性', opts:['hiệu quả＝効果・効率 ／ năng suất＝生産性','hiệu quả＝予算 ／ năng suất＝利益','hこれで納期 ／ năng suất＝品質','hiệu quả＝リスク ／ năng suất＝損失'], note:'học tập hiệu quả（効率的に学習する）、tăng năng suất（生産性を上げる）。'},
       {id:'a8', q:'giải quyết vấn đề', speak:'giải quyết vấn đề', sub:'「giải quyết vấn đề」の意味は？', a:'問題を解決する', opts:['問題を解決する','問題を先送りにする','原因を隠す','責任を転嫁する'], note:'giải quyết＝解決する（漢越語：解決）、vấn đề＝問題（問題）。'},
       {id:'a9', q:'cơ hội / thách thức', speak:'cơ hội', sub:'「cơ hội」と「thách thức」のペアの意味は？', a:'cơ hội＝チャンス・機会 ／ thách thức＝課題・挑戦', opts:['cơ hội＝チャンス・機会 ／ thách thức＝課題・挑戦','cơ hội＝危険 ／ thách thức＝安全','cơ hội＝過去 ／ thách thức＝未来','cơ hội＝利益 ／ thách thức＝税金'], note:'cơ hội và thách thức（機会と課題）は1級読解の頻出フレーズです。'},
       {id:'a10', q:'Nhập gia tùy tục', speak:'Nhập gia tùy tục', sub:'ベトナムのことわざ「Nhập gia tùy tục」の意味は？', a:'郷に入っては郷に従え', opts:['郷に入っては郷に従え','千里の道も一歩から','失敗は成功のもと','急がば回れ'], note:'1級の文化・慣用句問題で定番の四字熟語（漢越語：入家随俗）です。'}
@@ -629,253 +617,14 @@ STAGES.forEach(st => {
 
 const GRAND_TOTAL = ALL_ITEMS.length; // 100
 
-// ==========================================
-// 音声現状診断＆ベトナム語音声限定コントローラー
-// （英語など他言語へのフォールバック禁止）
-// ==========================================
-const voiceManager = {
-  supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
-  allVoices: [],
-  viVoices: [],
-  selectedVoice: null,
-  lastReport: null,
-
-  async waitAndLoadVoices(timeoutMs = 1200) {
-    if (!this.supported) {
-      this.allVoices = [];
-      this.viVoices = [];
-      this.selectedVoice = null;
-      this.updateUI();
-      return [];
-    }
-
-    const current = window.speechSynthesis.getVoices() || [];
-    if (current.length > 0) {
-      this.applyVoices(current);
-      return current;
-    }
-
-    const loaded = await new Promise((resolve) => {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        window.speechSynthesis.removeEventListener('voiceschanged', onChanged);
-        resolve(window.speechSynthesis.getVoices() || []);
-      };
-      const onChanged = () => finish();
-      const timer = setTimeout(finish, timeoutMs);
-      window.speechSynthesis.addEventListener('voiceschanged', onChanged);
-    });
-
-    this.applyVoices(loaded);
-    return loaded;
-  },
-
-  applyVoices(voices) {
-    this.allVoices = Array.isArray(voices) ? voices : [];
-    // vi または vi-VN などベトナム語のみ抽出（他言語へは絶対に逃がさない）
-    this.viVoices = this.allVoices.filter(v =>
-      (v.lang || '').trim().toLowerCase().startsWith('vi')
-    );
-
-    // 優先順位: vi-VN 完全一致 > vi 始まり > null
-    this.selectedVoice =
-      this.viVoices.find(v => (v.lang || '').trim().toLowerCase() === 'vi-vn') ||
-      this.viVoices[0] ||
-      null;
-
-    this.updateUI();
-  },
-
-  getStatus() {
-    const hasVi = Boolean(this.supported && this.selectedVoice);
-    return {
-      supported: this.supported,
-      hasViVoice: hasVi,
-      viCount: this.viVoices.length,
-      totalCount: this.allVoices.length,
-      selectedVoice: this.selectedVoice,
-      message: !this.supported
-        ? 'このブラウザは音声読み上げ（speechSynthesis）に非対応です。'
-        : !hasVi
-        ? 'この端末にはベトナム語音声（vi / vi-VN）が見つかりません。英語誤読を防ぐため再生を停止しています。'
-        : `ベトナム語音声を利用可能（${this.selectedVoice.name} / ${this.selectedVoice.lang}・候補 ${this.viVoices.length}件）`
-    };
-  },
-
-  updateUI() {
-    const st = this.getStatus();
-    const badge = document.getElementById('viVoiceBadge');
-    const summary = document.getElementById('viVoiceSummary');
-    if (badge) {
-      badge.className = 'voice-badge ' + (st.hasViVoice ? 'ok' : 'ng');
-      badge.textContent = st.hasViVoice
-        ? `VI音声 ${st.viCount}件 検出`
-        : 'VI音声 0件（再生停止）';
-    }
-    if (summary) {
-      summary.textContent = st.message;
-    }
-    syncPlayButtons();
-  },
-
-  async diagnose(options = {}) {
-    const { speakSample = false, sampleText = 'Anh' } = options;
-    await this.waitAndLoadVoices(1200);
-
-    const mapVoice = (v) => ({
-      name: v.name,
-      lang: v.lang,
-      localService: v.localService,
-      default: v.default
-    });
-
-    const report = {
-      timestamp: new Date().toISOString(),
-      platform: navigator.platform || 'unknown',
-      userAgent: navigator.userAgent || 'unknown',
-      speechSynthesisSupported: this.supported,
-      hasVietnameseVoice: Boolean(this.selectedVoice),
-      selectedVoice: this.selectedVoice ? mapVoice(this.selectedVoice) : null,
-      vietnameseVoiceCount: this.viVoices.length,
-      vietnameseVoices: this.viVoices.map(mapVoice),
-      totalVoiceCount: this.allVoices.length,
-      allVoices: this.allVoices.map(mapVoice)
-    };
-
-    this.lastReport = report;
-    console.log('[YG VIỆT LAB 音声診断]', report);
-
-    const logEl = document.getElementById('diagLog');
-    if (logEl) {
-      logEl.classList.remove('hidden');
-      logEl.textContent = JSON.stringify(report, null, 2);
-    }
-
-    if (speakSample) {
-      this.speak(sampleText, { rate: 0.88 });
-    }
-
-    return report;
-  },
-
-  speak(text, { rate = 0.88 } = {}) {
-    const clean = (text || '').trim();
-    if (!clean) {
-      return { ok: false, reason: 'EMPTY', message: '再生するテキストがありません' };
-    }
-
-    // 最新の音声一覧を確認
-    const currentVoices = this.supported ? (window.speechSynthesis.getVoices() || []) : [];
-    if (currentVoices.length > 0) {
-      this.applyVoices(currentVoices);
-    }
-
-    if (!this.supported || !this.selectedVoice) {
-      if (this.supported) window.speechSynthesis.cancel();
-      return {
-        ok: false,
-        reason: 'NO_VI_VOICE',
-        message: 'この端末にはベトナム語音声がないため再生できません（英語での誤読を防止中）'
-      };
-    }
-
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean);
-      u.voice = this.selectedVoice;
-      u.lang = this.selectedVoice.lang;
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-      return {
-        ok: true,
-        reason: 'PLAYING',
-        voiceName: this.selectedVoice.name,
-        lang: this.selectedVoice.lang
-      };
-    } catch (e) {
-      return {
-        ok: false,
-        reason: 'ERROR',
-        message: '音声再生中にエラーが発生しました'
-      };
-    }
-  }
-};
-
-function syncPlayButtons() {
-  const st = voiceManager.getStatus();
-  const speakBtn = document.getElementById('speakBtn');
-  const notice = document.getElementById('speakNotice');
-
-  if (speakBtn) {
-    speakBtn.disabled = !st.hasViVoice;
-    speakBtn.textContent = st.hasViVoice ? '🔊 発音を聞く' : '🔇 VI音声なし（再生不可）';
-  }
-  if (notice) {
-    notice.textContent = st.hasViVoice
-      ? `使用音声: ${st.selectedVoice.name} (${st.selectedVoice.lang})`
-      : '※ この端末にはベトナム語音声がないため再生できません（英語読み上げによる誤読を防止中）';
-  }
-
-  document.querySelectorAll('[data-vi-speak-btn="1"]').forEach(btn => {
-    btn.disabled = !st.hasViVoice;
-    btn.textContent = st.hasViVoice ? '🔊 発音' : '🔇 不可';
-  });
-}
-
-async function runVoiceDiagnostic(speakSample = false) {
-  const report = await voiceManager.diagnose({ speakSample, sampleText: 'Anh' });
-  if (report.hasVietnameseVoice) {
-    showToast(`ベトナム語音声 ${report.vietnameseVoiceCount}件を検出しました`);
-  } else {
-    showToast('ベトナム語音声は0件です（誤読防止のため再生停止中）');
-  }
-}
-
-async function testToneSet() {
-  await voiceManager.waitAndLoadVoices(1000);
-  if (!voiceManager.selectedVoice) {
-    showToast('ベトナム語音声がないためテスト再生できません');
-    await voiceManager.diagnose({ speakSample: false });
-    return;
-  }
-  // 単語・声調・短文の順で連続テスト
-  const samples = ['Anh', 'ma má mà mả mã mạ', 'Xin chào, tôi ở Đà Nẵng.'];
-  samples.forEach((word, index) => {
-    setTimeout(() => {
-      voiceManager.speak(word, { rate: 0.85 });
-    }, index * 1500);
-  });
-  showToast('Anh / 6声調 / 短文 を順次再生します');
-}
-
-function toggleDiagLog() {
-  const logEl = document.getElementById('diagLog');
-  if (!logEl) return;
-  if (logEl.classList.contains('hidden')) {
-    voiceManager.diagnose({ speakSample: false });
-  } else {
-    logEl.classList.add('hidden');
-  }
-}
-
-if (voiceManager.supported) {
-  window.speechSynthesis.addEventListener('voiceschanged', () => {
-    voiceManager.applyVoices(window.speechSynthesis.getVoices() || []);
-  });
-}
-
 // 状態管理
 const defaultState = {
   xp: 0,
   done: 0,
   streak: 0,
   best: 0,
-  mastered: [], // 正解して習得済みになった item.id の配列
-  weak: []      // 間違えて復習が必要な item.id の配列
+  mastered: [],
+  weak: []
 };
 const state = { ...defaultState, ...JSON.parse(localStorage.getItem('tlvState_v1') || '{}') };
 if (!Array.isArray(state.mastered)) state.mastered = [];
@@ -883,13 +632,72 @@ if (!Array.isArray(state.weak)) state.weak = [];
 
 let quiz = [], idx = 0, correct = 0, currentMode = '', currentStageObj = null;
 let currentSpeakText = '';
+let currentAltSpeakText = '';
+let preferredVoiceUri = localStorage.getItem('tlvPreferredVoiceUri') || '';
+let speechRate = parseFloat(localStorage.getItem('tlvSpeechRate') || '0.88') || 0.88;
+
+function getVietnameseVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  const list = window.speechSynthesis.getVoices() || [];
+  return list.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
+}
+
+function pickVietnameseVoice() {
+  const viList = getVietnameseVoices();
+  if (preferredVoiceUri) {
+    const matched = viList.find(v => (v.voiceURI || v.name) === preferredVoiceUri);
+    if (matched) return matched;
+  }
+  return viList.find(v => (v.lang || '').trim().toLowerCase() === 'vi-vn') || viList[0] || null;
+}
+
+function populateVoiceControls() {
+  const sel = document.getElementById('viVoiceSelect');
+  const rateSel = document.getElementById('viRateSelect');
+  if (rateSel) {
+    const opt = Array.from(rateSel.options).find(o => Math.abs(parseFloat(o.value) - speechRate) < 0.02);
+    if (opt) rateSel.value = opt.value;
+  }
+  if (!sel) return;
+  const viList = getVietnameseVoices();
+  sel.innerHTML = '<option value="">自動選択（vi / vi-VN）</option>' + viList.map((v, i) => {
+    const key = v.voiceURI || v.name;
+    const label = `${i + 1}. ${v.name} (${v.lang})`;
+    return `<option value="${key.replace(/"/g, '&quot;')}">${label.replace(/</g, '&lt;')}</option>`;
+  }).join('');
+  sel.value = preferredVoiceUri || '';
+}
+
+function onVoiceSelectChange(val) {
+  preferredVoiceUri = val || '';
+  localStorage.setItem('tlvPreferredVoiceUri', preferredVoiceUri);
+  const chosen = pickVietnameseVoice();
+  if (chosen) {
+    speakText('Anh');
+    showToast(`音声を切替: ${chosen.name}`);
+  }
+}
+
+function onRateSelectChange(val) {
+  const parsed = parseFloat(val);
+  if (!Number.isNaN(parsed) && parsed >= 0.5 && parsed <= 1.5) {
+    speechRate = parsed;
+    localStorage.setItem('tlvSpeechRate', String(parsed));
+    showToast(`再生速度を ${parsed.toFixed(2)}x に設定しました`);
+  }
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  populateVoiceControls();
+  window.speechSynthesis.onvoiceschanged = populateVoiceControls;
+}
 
 function showToast(msg) {
   const t = document.createElement('div');
   t.className = 'toast';
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2400);
+  setTimeout(() => t.remove(), 2200);
 }
 
 function save() {
@@ -933,7 +741,7 @@ function renderDashboard() {
   document.getElementById('weakBadge').textContent = state.weak.length + ' 問';
 
   renderStageCards();
-  voiceManager.updateUI();
+  populateVoiceControls();
 }
 
 function renderStageCards() {
@@ -970,21 +778,32 @@ function renderStageCards() {
 }
 
 renderDashboard();
-voiceManager.waitAndLoadVoices(1200);
 
 function shuffle(a) {
   return [...a].sort(() => Math.random() - 0.5);
 }
 
 function speakText(text) {
-  const res = voiceManager.speak(text, { rate: 0.88 });
-  if (!res.ok) {
-    showToast(res.message);
+  if (!('speechSynthesis' in window) || !text) {
+    showToast('このブラウザでは音声読み上げが利用できません');
+    return;
   }
+  populateVoiceControls();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  u.rate = speechRate;
+  const voice = pickVietnameseVoice();
+  if (voice) u.voice = voice;
+  window.speechSynthesis.speak(u);
 }
 
 function speakCurrent() {
   if (currentSpeakText) speakText(currentSpeakText);
+}
+
+function speakCurrentAlt() {
+  if (currentAltSpeakText) speakText(currentAltSpeakText);
 }
 
 function startQuiz(mode) {
@@ -1075,17 +894,26 @@ function renderQ() {
   nextBtn.classList.add('hidden');
   nextBtn.onclick = nextQuestion;
 
-  currentSpeakText = q.speakText || q.speak || '';
+  currentSpeakText = q.speak || '';
+  currentAltSpeakText = q.speakAlt || '';
   const speakBtn = document.getElementById('speakBtn');
-  const notice = document.getElementById('speakNotice');
+  const speakAltBtn = document.getElementById('speakAltBtn');
+
   if (currentSpeakText) {
     speakBtn.classList.remove('hidden');
-    if (notice) notice.classList.remove('hidden');
+    speakBtn.textContent = currentAltSpeakText ? `🔊 「${currentSpeakText}」を聞く` : '🔊 発音を聞く';
   } else {
     speakBtn.classList.add('hidden');
-    if (notice) notice.classList.add('hidden');
   }
-  syncPlayButtons();
+
+  if (speakAltBtn) {
+    if (currentAltSpeakText) {
+      speakAltBtn.classList.remove('hidden');
+      speakAltBtn.textContent = `🔊 「${currentAltSpeakText}」も聞く`;
+    } else {
+      speakAltBtn.classList.add('hidden');
+    }
+  }
 
   const box = document.getElementById('choices');
   box.innerHTML = '';
@@ -1151,8 +979,9 @@ function nextQuestion() {
     const totalRem = GRAND_TOTAL - state.mastered.length;
     const pct = Math.round((state.mastered.length / GRAND_TOTAL) * 100);
 
+    currentAltSpeakText = '';
     document.getElementById('speakBtn').classList.add('hidden');
-    document.getElementById('speakNotice').classList.add('hidden');
+    document.getElementById('speakAltBtn').classList.add('hidden');
     document.getElementById('question').textContent = `${correct} / ${quiz.length} 正解！`;
     document.getElementById('prompt').textContent = `クエスト完了 · ボーナス +${bonus} XP ｜ 総合到達度 ${pct}%`;
     document.getElementById('choices').innerHTML = '';
@@ -1199,10 +1028,8 @@ function renderWordList(filter = 'all') {
     return;
   }
 
-  const speakAvailable = voiceManager.getStatus().hasViVoice;
   box.innerHTML = list.map(it => {
     const isDone = state.mastered.includes(it.id);
-    const sText = it.speakText || it.speak || '';
     return `
       <div class="lesson-row ${isDone ? 'mastered' : ''}">
         <div>
@@ -1212,7 +1039,10 @@ function renderWordList(filter = 'all') {
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
           <span class="status-dot ${isDone ? 'done' : 'todo'}">${isDone ? '習得済 ✅' : '未習得'}</span>
-          ${sText ? `<button class="speak-btn" data-vi-speak-btn="1" type="button" ${speakAvailable ? '' : 'disabled'} onclick="speakText(${JSON.stringify(sText)})">${speakAvailable ? '🔊 発音' : '🔇 不可'}</button>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            ${it.speak ? `<button class="speak-btn" type="button" onclick="speakText(${JSON.stringify(it.speak)})">🔊 ${it.speak}</button>` : ''}
+            ${it.speakAlt && it.speakAlt !== it.speak ? `<button class="speak-btn" type="button" onclick="speakText(${JSON.stringify(it.speakAlt)})">🔊 ${it.speakAlt}</button>` : ''}
+          </div>
         </div>
       </div>
     `;
