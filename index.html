@@ -1,73 +1,281 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102b26"><title>VIETNAM QUEST｜Private Learning RPG</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2420">
+<title>TIẾN LÊN VIỆT｜1級合格＆ダナン生活完全マスター RPG</title>
 <style>
-:root{--bg:#0c1716;--panel:#142522;--panel2:#1b302c;--line:#2b4942;--mint:#9be3bd;--gold:#f5ce75;--text:#f3f7f3;--muted:#a9beb5;--red:#ff9d91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3931 0,#0c1716 55%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;border:0}header{padding:18px max(18px,calc((100vw - 980px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0c1716cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{font-weight:900;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}.badge{border:1px solid #42675b;border-radius:99px;padding:7px 11px;color:var(--mint);font-size:12px}main{max-width:980px;margin:auto;padding:22px 16px 60px}.hero{background:linear-gradient(120deg,#1d4137,#142923);border:1px solid #396052;border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(25px,5vw,42px);margin:7px 0}.hero p{color:#c3d5cc;margin:0;line-height:1.7}.level{width:88px;height:88px;border:2px solid var(--gold);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--gold);font-weight:900}.level b{font-size:28px;line-height:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:23px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:end;margin:27px 2px 12px;gap:8px;flex-wrap:wrap}.section-title h2{font-size:18px;margin:0}.section-title small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stage{background:linear-gradient(145deg,#1a302b,#12211e);border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;color:var(--text);width:100%;min-height:124px;transition:transform .12s,border-color .15s}.stage:hover{border-color:#4b796a}.stage:active,.choice:active,.action:active,.speak-btn:active{transform:scale(.98)}.stage .num{font-size:11px;color:var(--mint);font-weight:800}.stage h3{margin:7px 0 5px}.stage p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.stage .reward{color:var(--gold);font-size:11px;margin-top:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.action{background:var(--mint);color:#10231e;padding:12px 16px;border-radius:12px;font-weight:800}.action.secondary{background:#263f38;color:var(--text);border:1px solid #42675b}.action.danger{background:#422b29;color:#ffd0c9;border:1px solid #754943}.progress{height:8px;background:#263b35;border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6bc79c,#c2edc8);width:0%;transition:width .25s}.hidden{display:none!important}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:15px}.back{color:var(--mint);background:none;padding:4px 0;margin-bottom:10px}.q-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 12px}.question{font-size:clamp(22px,5.2vw,38px);font-weight:900;text-align:center;letter-spacing:.03em;line-height:1.3}.speak-btn{background:#233d36;color:var(--mint);border:1px solid #42675b;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.subq{text-align:center;color:var(--muted);margin-bottom:18px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{background:#203a33;color:var(--text);border:1px solid #3b5b50;border-radius:13px;padding:15px 12px;font-weight:750;min-height:60px;line-height:1.4}.choice.correct{background:#1c4936;border-color:#79d8a4}.choice.wrong{background:#4b2928;border-color:#e18b80}.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.65}.feedback.good{background:#1b4032;color:#c9f4d7}.feedback.bad{background:#452c29;color:#ffd2c9}.tiny{font-size:12px;color:var(--muted);line-height:1.7}.lesson-list{display:grid;gap:9px}.lesson-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#1a302b;border-radius:12px}.lesson-row b{color:var(--mint)}.word{font-size:19px;font-weight:850}.tag{font-size:11px;color:var(--gold);white-space:nowrap}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{background:#1c322d;color:var(--muted);border:1px solid #35544b;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}.chip.active{background:var(--mint);color:#10231e;border-color:var(--mint)}footer{text-align:center;color:#789087;font-size:11px;margin:30px 0 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e5f8e9;color:#153026;padding:12px 18px;border-radius:99px;font-weight:800;z-index:10;box-shadow:0 8px 30px #0008}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.hero{padding:17px}.level{width:72px;height:72px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.choices{grid-template-columns:1fr;gap:8px}.choice{padding:13px 10px}}
-</style></head>
+:root{
+  --bg:#0a1413;--panel:#132320;--panel2:#192e2a;--line:#2a4740;
+  --mint:#9be3bd;--gold:#f5ce75;--cyan:#7cd8e6;--text:#f3f7f3;
+  --muted:#a6bcb3;--red:#ff9d91;--ok:#68d391;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#18362e 0,#0a1413 58%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer;border:0}
+header{
+  padding:16px max(18px,calc((100vw - 1020px)/2));
+  border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:#0a1413d9;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+}
+.brand{font-weight:900;letter-spacing:.06em;font-size:17px}
+.brand small{display:block;color:var(--mint);font-size:10px;letter-spacing:.14em;margin-top:2px}
+.badge{border:1px solid #42675b;border-radius:99px;padding:6px 12px;color:var(--mint);font-size:11px;white-space:nowrap}
+main{max-width:1020px;margin:auto;padding:22px 16px 64px}
+
+/* Hero & Mastery Meter */
+.hero{
+  background:linear-gradient(125deg,#1d4238,#122621);
+  border:1px solid #3c6657;border-radius:22px;padding:22px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.16em}
+.hero h1{font-size:clamp(23px,4.6vw,38px);margin:6px 0}
+.hero p{color:#c6d8cf;margin:0;line-height:1.65;font-size:14px}
+.rank-box{
+  min-width:116px;padding:12px 14px;border:2px solid var(--gold);border-radius:18px;
+  text-align:center;color:var(--gold);background:#0f201c99;
+}
+.rank-box span{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.rank-box b{display:block;font-size:28px;line-height:1.15;margin:2px 0}
+.rank-box small{font-size:11px;font-weight:800}
+
+.mastery-card{
+  background:var(--panel);border:1px solid #385e51;border-radius:20px;
+  padding:20px;margin-top:14px;
+}
+.mastery-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.mastery-head h2{margin:0;font-size:16px;color:var(--text)}
+.mastery-pct{font-size:26px;font-weight:900;color:var(--gold)}
+.mastery-pct small{font-size:13px;color:var(--muted);font-weight:600}
+.mastery-bar{
+  height:14px;background:#223832;border-radius:99px;overflow:hidden;margin:10px 0 12px;
+  border:1px solid #35564c;
+}
+.mastery-bar i{
+  display:block;height:100%;
+  background:linear-gradient(90deg,#62c496,#9be3bd,#f5ce75);
+  width:0%;transition:width .35s ease;
+}
+.mastery-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;
+}
+.m-pill{
+  background:#192e29;border:1px solid #2d4c43;border-radius:12px;padding:10px 12px;
+}
+.m-pill strong{display:block;font-size:16px;color:var(--mint)}
+.m-pill span{font-size:11px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{display:block;font-size:22px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+
+.section-title{
+  display:flex;justify-content:space-between;align-items:end;
+  margin:28px 2px 12px;gap:8px;flex-wrap:wrap;
+}
+.section-title h2{font-size:18px;margin:0}
+.section-title small{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stage{
+  background:linear-gradient(145deg,#1a302b,#12211e);
+  border:1px solid var(--line);border-radius:17px;padding:16px;
+  text-align:left;color:var(--text);width:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .12s,border-color .15s;
+}
+.stage:hover{border-color:#538776}
+.stage.cleared{border-color:#68d391;background:linear-gradient(145deg,#1c3b31,#132721)}
+.stage:active,.choice:active,.action:active,.speak-btn:active{transform:scale(.98)}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.stage .num{font-size:11px;color:var(--mint);font-weight:800}
+.stage .rem{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#233d36;color:var(--gold)}
+.stage.cleared .rem{background:#1e4d38;color:#a7f3d0}
+.stage h3{margin:8px 0 5px;font-size:16px}
+.stage p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.stage-foot{margin-top:12px}
+.mini-bar{height:6px;background:#243a34;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#6bc79c,#f5ce75);width:0%;transition:width .3s}
+.stage .reward{color:var(--gold);font-size:11px;display:flex;justify-content:space-between}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.action{background:var(--mint);color:#10231e;padding:12px 16px;border-radius:12px;font-weight:800}
+.action.secondary{background:#263f38;color:var(--text);border:1px solid #42675b}
+.action.danger{background:#422b29;color:#ffd0c9;border:1px solid #754943}
+
+.progress{height:8px;background:#263b35;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#6bc79c,#c2edc8);width:0%;transition:width .25s}
+.hidden{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:15px}
+.back{color:var(--mint);background:none;padding:4px 0;margin-bottom:10px}
+.q-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 12px}
+.question{font-size:clamp(21px,4.8vw,34px);font-weight:900;text-align:center;letter-spacing:.02em;line-height:1.35}
+.speak-btn{
+  background:#233d36;color:var(--mint);border:1px solid #42675b;border-radius:999px;
+  padding:7px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+}
+.subq{text-align:center;color:var(--muted);margin-bottom:18px;font-size:14px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.choice{
+  background:#203a33;color:var(--text);border:1px solid #3b5b50;border-radius:13px;
+  padding:15px 12px;font-weight:750;min-height:60px;line-height:1.45;
+}
+.choice.correct{background:#1c4936;border-color:#79d8a4}
+.choice.wrong{background:#4b2928;border-color:#e18b80}
+.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.65}
+.feedback.good{background:#1b4032;color:#c9f4d7}
+.feedback.bad{background:#452c29;color:#ffd2c9}
+.tiny{font-size:12px;color:var(--muted);line-height:1.7}
+
+.lesson-list{display:grid;gap:9px}
+.lesson-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px;background:#1a302b;border-radius:12px;border:1px solid transparent;
+}
+.lesson-row.mastered{border-color:#3b755d}
+.word{font-size:18px;font-weight:850}
+.tag{font-size:11px;color:var(--gold);white-space:nowrap}
+.status-dot{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.status-dot.done{background:#1e4d38;color:#a7f3d0}
+.status-dot.todo{background:#2c3e39;color:#b8ccc3}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  background:#1c322d;color:var(--muted);border:1px solid #35544b;border-radius:99px;
+  padding:6px 12px;font-size:12px;font-weight:700;
+}
+.chip.active{background:var(--mint);color:#10231e;border-color:var(--mint)}
+footer{text-align:center;color:#789087;font-size:11px;margin:32px 0 0}
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:#e5f8e9;color:#153026;padding:12px 18px;border-radius:99px;
+  font-weight:800;z-index:20;box-shadow:0 8px 30px #0008;
+}
+@media(min-width:740px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.mastery-meta{grid-template-columns:1fr}}
+@media(max-width:450px){.hero{padding:17px}.choices{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <header>
-  <div class="brand">VIETNAM QUEST <small>YG PRIVATE LANGUAGE RPG · VNS & DA NANG</small></div>
-  <div class="badge">🔒 PRIVATE · LOCAL SAVE</div>
+  <div class="brand">TIẾN LÊN VIỆT <small>YG PRESIDENT EDITION · 1級合格 & DA NANG LIFE MASTER</small></div>
+  <div class="badge">🎯 ゴールが見える完全制覇型</div>
 </header>
+
 <main>
 <section id="home">
   <div class="hero">
     <div>
-      <div class="eyebrow">DA NANG SCOUTING & VNS TRAINING</div>
-      <h1>ベトナム語の冒険へ。</h1>
-      <p>10秒のスキマ時間から、VNS合格＆ダナン移住下見の実戦力へ。<br>今日の主人公は、YG社長。</p>
+      <div class="eyebrow">LEVEL 1 EXAM & DA NANG EVERYDAY FLUENCY</div>
+      <h1>進め！ベトナム語完全制覇。</h1>
+      <p>全100項目のカリキュラムを1つずつ潰して、終わりのある学習へ。<br>「あと何問で全クリか」がひと目でわかる、YG社長専用トレーニング。</p>
     </div>
-    <div class="level"><span>PLAYER</span><b id="level">1</b><small>LEVEL</small></div>
+    <div class="rank-box">
+      <span>CURRENT RANK</span>
+      <b id="rankTitle">入門</b>
+      <small id="levelLabel">LV.1</small>
+    </div>
+  </div>
+
+  <!-- 総合到達度メーター -->
+  <div class="mastery-card">
+    <div class="mastery-head">
+      <h2>🏆 1級＆ダナン生活マスター 総合到達度</h2>
+      <div class="mastery-pct"><span id="masteryPct">0</span>% <small>(<span id="masteredTotal">0</span> / <span id="grandTotal">100</span> 項目完了)</small></div>
+    </div>
+    <div class="mastery-bar"><i id="masteryBar"></i></div>
+    <div class="mastery-meta">
+      <div class="m-pill"><strong id="remainCount">残り 100 項目</strong><span>全クリ（100%制覇）までの残数</span></div>
+      <div class="m-pill"><strong id="estSessions">あと約 20 セット</strong><span>1セット5問ペースでの目安</span></div>
+      <div class="m-pill"><strong id="nextMilestone">次の称号：初級突破（20%）</strong><span>到達度に応じたランクアップ</span></div>
+    </div>
   </div>
 
   <div class="stats">
-    <div class="stat"><strong id="xp">0</strong><span>経験値 XP</span></div>
-    <div class="stat"><strong id="done">0</strong><span>クリアした問題</span></div>
-    <div class="stat"><strong id="streak">0</strong><span>連続正解</span></div>
-    <div class="stat"><strong id="weakCount">0</strong><span>苦手ストック</span></div>
+    <div class="stat"><strong id="xp">0</strong><span>獲得経験値 XP</span></div>
+    <div class="stat"><strong id="done">0</strong><span>累計回答数</span></div>
+    <div class="stat"><strong id="streak">0</strong><span>現在の連続正解</span></div>
+    <div class="stat"><strong id="weakCount">0</strong><span>要復習（未克服）</span></div>
   </div>
 
-  <div class="section-title"><h2>⚔️ WORLD 01：文字・声調・母音・基礎単語</h2><small>教材：p.16–21相当</small></div>
+  <!-- WORLD 01 -->
+  <div class="section-title">
+    <h2>⚔️ WORLD 01：発音・文字・基礎の完全定着（全45項目）</h2>
+    <small>基礎の取りこぼしゼロへ</small>
+  </div>
+  <div class="grid" id="world1Grid"></div>
+
+  <!-- WORLD 02 -->
+  <div class="section-title">
+    <h2>🌴 WORLD 02：ダナン日常生活サバイバル（全30項目）</h2>
+    <small>食事・移動・住まい・病院・買い物</small>
+  </div>
+  <div class="grid" id="world2Grid"></div>
+
+  <!-- WORLD 03 -->
+  <div class="section-title">
+    <h2>🎓 WORLD 03：1級合格レベル 実践文法・長文・敬語（全25項目）</h2>
+    <small>複雑な意思表示・議論・ニュース語彙</small>
+  </div>
+  <div class="grid" id="world3Grid"></div>
+
+  <!-- SPECIAL -->
+  <div class="section-title">
+    <h2>⚡ スキマ時間＆弱点完全克服</h2>
+    <small>未習得の項目を優先出題</small>
+  </div>
   <div class="grid">
-    <button class="stage" onclick="startQuiz('letters')"><div class="num">WORLD 01 · STAGE 01</div><h3>🔤 29文字の門</h3><p>大文字・小文字のペアを29文字から見分ける。</p><div class="reward">報酬 +10 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('tones')"><div class="num">WORLD 01 · STAGE 02</div><h3>🎵 声調の塔</h3><p>6種類の声調と「ma」の違いを攻略。</p><div class="reward">報酬 +15 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('vowels')"><div class="num">WORLD 01 · STAGE 03</div><h3>🗣️ 母音の洞窟</h3><p>口の形で12種類の単母音を区別。</p><div class="reward">報酬 +15 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('words')"><div class="num">WORLD 01 · STAGE 04</div><h3>📖 声調ことば図鑑</h3><p>全22語から意味・声調の違いをマスター。</p><div class="reward">報酬 +15 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('mixed')"><div class="num">WORLD 01 · BOSS</div><h3>🐉 発音のボス戦</h3><p>文字・声調・母音・単語の総合テスト。</p><div class="reward">報酬 +25 XP / 問</div></button>
-    <button class="stage" onclick="quickRun()"><div class="num">QUICK QUEST · 10 SEC</div><h3>⚡ 10秒ミッション</h3><p>短いスキマ時間に1問だけ集中挑戦。</p><div class="reward">いつでも再挑戦OK</div></button>
-  </div>
-
-  <div class="section-title"><h2>🌴 WORLD 02：ダナン移住下見＆VNS実戦</h2><small>2027年1月〜2月 滞在想定</small></div>
-  <div class="grid">
-    <button class="stage" onclick="startQuiz('danang_food')"><div class="num">WORLD 02 · STAGE 01</div><h3>🍜 カフェ・ローカル食堂</h3><p>注文・辛さ/氷の調整・お会計の表現。</p><div class="reward">報酬 +20 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('danang_stay')"><div class="num">WORLD 02 · STAGE 02</div><h3>🏠 住まい・Wi-Fi・移動</h3><p>内見の確認事項、Grab・タクシー移動の表現。</p><div class="reward">報酬 +20 XP / 問</div></button>
-    <button class="stage" onclick="startQuiz('review')"><div class="num">REVIEW QUEST · WEAKNESS</div><h3>🔁 苦手復習クエスト</h3><p>過去に間違えた問題を優先して克服する。</p><div class="reward">報酬 +25 XP / 問</div></button>
-  </div>
-
-  <div class="section-title"><h2>📚 教材ノート</h2><small>写真から転記した学習内容</small></div>
-  <div class="card">
-    <div class="lesson-list">
-      <div class="lesson-row"><div><b>文字</b><div class="tiny">29文字。F・J・W・Zは使わない。Đなどの文字もある。</div></div><span>01</span></div>
-      <div class="lesson-row"><div><b>声調</b><div class="tiny">ngang・huyền・sắc・hỏi・ngã・nặng の6種類。</div></div><span>02</span></div>
-      <div class="lesson-row"><div><b>母音</b><div class="tiny">単母音12種類。口の開き方・形を変えて区別する。</div></div><span>03</span></div>
-      <div class="lesson-row"><div><b>漢越語・フランス語由来語</b><div class="tiny">Việt Nam / chú ý / kết quả、cà phê / sô cô la / xà bông。</div></div><span>04</span></div>
-    </div>
-    <p class="tiny">※音声読み上げはブラウザの音声合成（<code>vi-VN</code>）を利用します。端末にベトナム語音声が入っていない場合は表示のみで動作します。</p>
+    <button class="stage" onclick="startQuiz('unmastered')">
+      <div>
+        <div class="stage-top"><span class="num">TARGETED DRILL</span><span class="rem" id="unmasteredBadge">残り 100 問</span></div>
+        <h3>🎯 未習得ピンポイント攻略</h3>
+        <p>まだマスターしていない項目だけから5問出題。最短で100%へ近づけます。</p>
+      </div>
+      <div class="stage-foot"><div class="reward"><span>報酬 +20 XP / 問</span><span>最短ルート</span></div></div>
+    </button>
+    <button class="stage" onclick="startQuiz('review')">
+      <div>
+        <div class="stage-top"><span class="num">WEAKNESS CLEAR</span><span class="rem" id="weakBadge">0 問</span></div>
+        <h3>🔁 苦手ストック完全消化</h3>
+        <p>一度でも間違えた問題を重点復習。正解すると苦手リストから消去されます。</p>
+      </div>
+      <div class="stage-foot"><div class="reward"><span>報酬 +25 XP / 問</span><span>弱点ゼロへ</span></div></div>
+    </button>
+    <button class="stage" onclick="quickRun()">
+      <div>
+        <div class="stage-top"><span class="num">10 SEC MISSION</span><span class="rem">1問集中</span></div>
+        <h3>⚡ 10秒クイックミッション</h3>
+        <p>未習得項目から1問だけ即出題。開発の合間のリフレッシュに。</p>
+      </div>
+      <div class="stage-foot"><div class="reward"><span>報酬 +20 XP</span><span>いつでも挑戦OK</span></div></div>
+    </button>
   </div>
 
   <div class="actions">
-    <button class="action secondary" onclick="showWords()">単語・フレーズ一覧</button>
-    <button class="action danger" onclick="resetData()">学習記録をリセット</button>
+    <button class="action secondary" onclick="showWords()">📋 全100項目・習得状況一覧を見る</button>
+    <button class="action danger" onclick="resetData()">学習データをリセット</button>
   </div>
 </section>
 
+<!-- PLAY VIEW -->
 <section id="play" class="hidden">
-  <button class="back" onclick="goHome()">← クエストマップへ戻る</button>
+  <button class="back" onclick="goHome()">← ダッシュボードへ戻る</button>
   <div class="panel">
-    <div class="eyebrow" id="questName">QUEST</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div class="eyebrow" id="questName">QUEST</div>
+      <div class="tiny" id="stageRemainInfo">ステージ残り：--問</div>
+    </div>
     <div class="progress"><i id="qprogress"></i></div>
     <div class="tiny" style="text-align:right;margin-top:6px" id="qcount">1 / 5</div>
     <div class="q-wrap">
@@ -83,409 +291,565 @@
   </div>
 </section>
 
+<!-- ALL ITEMS VIEW -->
 <section id="wordsView" class="hidden">
-  <button class="back" onclick="goHome()">← クエストマップへ戻る</button>
+  <button class="back" onclick="goHome()">← ダッシュボードへ戻る</button>
   <div class="panel">
-    <h2>📖 教材＆ダナン実践フレーズ一覧</h2>
+    <h2>📋 全100項目 カリキュラム＆習得チェックリスト</h2>
+    <p class="tiny">クエストで1回以上正解すると「習得済 ✅」になります。すべて「習得済」にすれば100%完全制覇です！</p>
     <div class="filter-row">
-      <button class="chip active" data-cat="all" onclick="filterWords('all',this)">すべて</button>
-      <button class="chip" data-cat="textbook" onclick="filterWords('textbook',this)">教科書単語</button>
-      <button class="chip" data-cat="food" onclick="filterWords('food',this)">カフェ・食堂</button>
-      <button class="chip" data-cat="stay" onclick="filterWords('stay',this)">住まい・移動</button>
+      <button class="chip active" onclick="filterWords('all',this)">すべて (100)</button>
+      <button class="chip" onclick="filterWords('todo',this)">未習得のみ</button>
+      <button class="chip" onclick="filterWords('done',this)">習得済のみ</button>
+      <button class="chip" onclick="filterWords('w1',this)">W1: 基礎 (45)</button>
+      <button class="chip" onclick="filterWords('w2',this)">W2: 日常生活 (30)</button>
+      <button class="chip" onclick="filterWords('w3',this)">W3: 1級上級 (25)</button>
     </div>
     <div id="wordList" class="lesson-list"></div>
   </div>
 </section>
 
-<footer>VIETNAM QUEST · Personal study prototype · 学習記録はこのブラウザ内に保存</footer>
+<footer>TIẾN LÊN VIỆT · YG President Private Edition · 学習進捗はこのブラウザ内に自動保存</footer>
 </main>
 
 <script>
-const alphabet=['A a','Ă ă','Â â','B b','C c','D d','Đ đ','E e','Ê ê','G g','H h','I i','K k','L l','M m','N n','O o','Ô ô','Ơ ơ','P p','Q q','R r','S s','T t','U u','Ư ư','V v','X x','Y y'];
-const tones=[
-  ['ma','ngang','平ら。普段よりやや高い音でまっすぐ伸ばす','→'],
-  ['mà','huyền','やや低いところからゆっくり下降','↘'],
-  ['má','sắc','やや高いところから一気にすばやく上昇','↗'],
-  ['mả','hỏi','中くらいから下降したあと、少し上昇','↘↗'],
-  ['mã','ngã','上昇して途中で一旦音を切り、さらに上昇','↗ˀ↗'],
-  ['mạ','nặng','最初から低く、短く止める','↓']
-];
-const vowels=[
-  ['a','口をめいっぱい大きく開け、長めに「アー」'],
-  ['ă','口を横に広げ、短く「ア」'],
-  ['â','口をあまり開けず、短く「ア」'],
-  ['i','基本は「イー」'],
-  ['y','基本は「イー」。語末では短く長めの「イー」'],
-  ['u','口をぎゅっとすぼめ、長めに「ウー」'],
-  ['ư','口を「イ」の形にして、長めに「ウー」'],
-  ['e','口を横に大きく開き、長めに「エー」'],
-  ['ê','口をあまり開けず、長めに「エー」'],
-  ['o','口を縦に大きく開け、中に空洞をつくり長めに「オー」'],
-  ['ô','口を軽くすぼめ、長めに「オー」'],
-  ['ơ','口を軽く開けて横に引き、長めに「オー」']
-];
-const words=[
-  ['ban','委員会','平らな声調 · ngang'],
-  ['bàn','机','下降する声調 · huyền'],
-  ['bán','売る','上昇する声調 · sắc'],
-  ['bạn','友人','低く短く止める声調 · nặng'],
-  ['la','叫ぶ','平らな声調 · ngang'],
-  ['là','である','下降する声調 · huyền'],
-  ['lá','葉','上昇する声調 · sắc'],
-  ['lạ','変わっている','低く短く止める声調 · nặng'],
-  ['me','タマリンド','平らな声調 · ngang'],
-  ['mè','胡麻','下降する声調 · huyền'],
-  ['mẻ','麹','問いかけるような声調 · hỏi'],
-  ['mẹ','母','低く短く止める声調 · nặng'],
-  ['mua','買う','平らな声調 · ngang'],
-  ['mùa','季節','下降する声調 · huyền'],
-  ['múa','踊る','上昇する声調 · sắc'],
-  ['tim','心臓','平らな声調 · ngang'],
-  ['tìm','探す','下降する声調 · huyền'],
-  ['tím','紫色の','上昇する声調 · sắc'],
-  ['Sa Pa','サパ（ベトナム北部の地名）','地名'],
-  ['áo dài','アオザイ','衣服'],
-  ['Mỹ Tho','ミトー（ベトナム南部の地名）','地名'],
-  ['hải sản','シーフード・海産','単語']
-];
-const danangFood=[
-  ['Cho tôi một cà phê sữa đá.','アイスミルクコーヒーを1つください','カフェ注文'],
-  ['Ít đá được không?','氷少なめにできますか？','カスタム注文'],
-  ['Không cay','辛くしないでください','食堂・味付け'],
-  ['Tính tiền cho tôi.','お会計をお願いします。','会計'],
-  ['Món này ngon lắm!','この料理すごくおいしいです！','感想・会話']
-];
-const danangStay=[
-  ['Phòng này có Wi-Fi mạnh không?','この部屋はWi-Fiが強いですか？','内見・リモート作業'],
-  ['Một tháng bao nhiêu tiền?','1か月いくらですか？','家賃・滞在費確認'],
-  ['Ở đây có gần biển không?','ここは海の近くですか？','ダナン立地確認'],
-  ['Làm ơn cho tôi đi đến địa chỉ này.','この住所までお願いします。','移動・タクシー/Grab'],
-  ['Có máy giặt không?','洗濯機はありますか？','長期滞在チェック']
-];
+// ==========================================
+// 全100項目の完全マスターカリキュラム定義
+// ==========================================
+const STAGES = [
+  // WORLD 01: 基礎 (合計 45項目)
+  {
+    id:'w1_letters', world:1, code:'WORLD 01 · STAGE 01', title:'🔤 特殊文字・発音記号の門',
+    desc:'ベトナム語特有の母音・子音記号（Ă, Â, Đ, Ê, Ô, Ơ, Ưなど）を見極める。', xp:10,
+    items:[
+      {id:'l1', q:'Đ / đ', speak:'đ', sub:'この子音の発音の特徴は？', a:'英語のDに近い破裂音（舌先を歯茎につける）', opts:['英語のDに近い破裂音（舌先を歯茎につける）','英語のZに近い摩擦音','無音で発音しない','英語のRのように巻き舌にする'], note:'D（バーなし）は北部でZ音、Đ（バーあり）ははっきりしたD音です。'},
+      {id:'l2', q:'Ă / ă', speak:'ă', sub:'この母音の発音の特徴は？', a:'口を横に広げ、短く鋭く「ア」', opts:['口を横に広げ、短く鋭く「ア」','口を縦に大きく開けて長く「アー」','口をすぼめて「オー」','口を「イ」の形にして「ウー」'], note:'上のブレヴェ記号（˘）は「短く発音する」目印です。'},
+      {id:'l3', q:'Â / â', speak:'â', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、短くこもった「ア」', opts:['口をあまり開けず、短くこもった「ア」','口をめいっぱい開けて「アー」','日本語の「エー」と全く同じ','唇を突き出して「ウー」'], note:'サーカムフレックス（ˆ）がつくと口を狭めて短く発音します。'},
+      {id:'l4', q:'Ê / ê', speak:'ê', sub:'この母音の発音の特徴は？', a:'口をあまり開けず、緊張させて長めに「エー」', opts:['口をあまり開けず、緊張させて長めに「エー」','口を横に大きく開いて「エー」','短く「イ」と発音する','口をすぼめて「オー」'], note:'Eよりも口を狭め、日本語の「エ」より少し「イ」寄りの響きになります。'},
+      {id:'l5', q:'Ô / ô', speak:'ô', sub:'この母音の発音の特徴は？', a:'口を軽くすぼめ、長めに「オー」', opts:['口を軽くすぼめ、長めに「オー」','口を縦に大きく開けて「オー」','口を横に引いて「オー」','短く「ウ」と発音する'], note:'Oは口を大きく開け、Ôは口をすぼめて発音します。'},
+      {id:'l6', q:'Ơ / ơ', speak:'ơ', sub:'この母音の発音の特徴は？', a:'口を軽く開けて横に引き、長めに「オー（曖昧母音）」', opts:['口を軽く開けて横に引き、長めに「オー（曖昧母音）」','口を丸くすぼめて「オー」','口を大きく開けて「アー」','舌を巻いて「アー」'], note:'右上のヒゲ（horn）は唇を丸めない合図です。'},
+      {id:'l7', q:'Ư / ư', speak:'ư', sub:'この母音の発音の特徴は？', a:'口を「イ」の形に横に引いたまま「ウー」', opts:['口を「イ」の形に横に引いたまま「ウー」','口をぎゅっとすぼめて「ウー」','口を大きく開けて「オー」','短く「イ」と発音する'], note:'ベトナム語特有の非円唇母音。笑顔の口で「ウ」と言うと近い音になります。'},
+      {id:'l8', q:'Nh / nh（語頭・語末）', speak:'nhà', sub:'子音「nh」の発音のポイントは？', a:'日本語の「ニャ行」に近い硬口蓋鼻音', opts:['日本語の「ニャ行」に近い硬口蓋鼻音','英語のHと同じ息だけの音','英語のNと全く同じ音','巻き舌のRの音'], note:'nhà（家）は「ニャー」、anh（兄）の語末nhは舌先を下に下げて鼻に抜きます。'},
+      {id:'l9', q:'Ng / ngh（語頭）', speak:'nghe', speakText:'nghe', sub:'語頭の「ng / ngh」の発音は？', a:'日本語の「ガ行（鼻濁音）」の構えで発音', opts:['日本語の「ガ行（鼻濁音）」の構えで発音','英語のNと同じ音','日本語の「ナ行」と同じ','発音せず黙字になる'], note:'e, ê, i の前では必ず「ngh」と綴ります（例：nghe 聞く）。'},
+      {id:'l10', q:'Tr / tr vs Ch / ch', speak:'trà', sub:'北部標準語における「tr」と「ch」の扱いは？', a:'どちらも「チャ行」に近い音で発音されることが多い', opts:['どちらも「チャ行」に近い音で発音されることが多い','trは「タ」、chは「カ」と発音する','trは英語のR、chは英語のKと同じ','どちらも「サ行」で発音する'], note:'中部（ダナン）や南部ではtrを少し巻き舌気味に区別して発音します。'}
+    ]
+  },
+  {
+    id:'w1_tones', world:1, code:'WORLD 01 · STAGE 02', title:'🎵 6声調の完全識別',
+    desc:'意味を180度変える6つの声調（ngang, huyền, sắc, hỏi, ngã, nặng）を極める。', xp:15,
+    items:[
+      {id:'t1', q:'ma (→)', speak:'ma', sub:'記号なしの平らな声調の名前は？', a:'ngang（平声）', opts:['ngang（平声）','huyền（玄声）','sắc（鋭声）','nặng（重声）'], note:'高めからまっすぐ平らに伸ばします。「ma」はお化けの意味。'},
+      {id:'t2', q:'mà (↘)', speak:'mà', sub:'左下がりの記号（`）がつく声調は？', a:'huyền（玄声）', opts:['huyền（玄声）','sắc（鋭声）','hỏi（問声）','ngã（跌声）'], note:'力を抜いて低くゆっくり下降させます。「mà」は「しかし・〜なのに」。'},
+      {id:'t3', q:'má (↗)', speak:'má', sub:'右上がりの記号（´）がつく声調は？', a:'sắc（鋭声）', opts:['sắc（鋭声）','huyền（玄声）','ngang（平声）','hỏi（問声）'], note:'一気に高く鋭く上げます。南部では「お母さん」、北部では「頬」。'},
+      {id:'t4', q:'mả (↘↗)', speak:'mả', sub:'フック記号（̉）がつく声調は？', a:'hỏi（問声）', opts:['hỏi（問声）','ngã（跌声）','nặng（重声）','sắc（鋭声）'], note:'低く沈んでから少し跳ね上げます。「mả」はお墓の意味。'},
+      {id:'t5', q:'mã (↗ˀ↗)', speak:'mã', sub:'波線記号（˜）がつく声調は？', a:'ngã（跌声）', opts:['ngã（跌声）','hỏi（問声）','huyền（玄声）','ngang（平声）'], note:'上昇途中で喉を一度ギュッと詰まらせてから再び上げます。「mã」は馬・コード。'},
+      {id:'t6', q:'mạ (↓)', speak:'mạ', sub:'文字の下に点（.）がつく声調は？', a:'nặng（重声）', opts:['nặng（重声）','huyền（玄声）','hỏi（問声）','sắc（鋭声）'], note:'最初から低く、喉を閉じて短くピタッと止めます。「mạ」は稲の苗。'},
+      {id:'t7', q:'bán vs bàn', speak:'bán', sub:'「売る」を意味するのはどっち？', a:'bán（sắc：上昇声調）', opts:['bán（sắc：上昇声調）','bàn（huyền：下降声調）','bạn（nặng：重声調）','ban（ngang：平声調）'], note:'bán＝売る、bàn＝机、bạn＝友人。声調ひとつで全く別の単語になります。'},
+      {id:'t8', q:'mẹ vs mẻ', speak:'mẹ', sub:'「お母さん」を意味するのはどっち？', a:'mẹ（nặng：下に点）', opts:['mẹ（nặng：下に点）','mẻ（hỏi：上にフック）','mè（huyền：左下がり）','me（ngang：記号なし）'], note:'mẹ＝母、mẻ＝麹、mè＝ゴマ、me＝タマリンド。'},
+      {id:'t9', q:'ngủ vs ngũ', speak:'ngủ', sub:'「寝る」を意味するのはどっち？', a:'ngủ（hỏi：問声）', opts:['ngủ（hỏi：問声）','ngũ（ngã：跌声）','ngu（ngang：平声）','ngụ（nặng：重声）'], note:'ngủ＝寝る、ngũ＝五（漢越語）、ngu＝愚かな。'},
+      {id:'t10', q:'声調記号をつける位置のルール', speak:'hòa', sub:'二重母音「oa / uy」などの声調記号の位置（新正書法）は？', a:'主母音（後ろの母音：hòa, thủy など）につけることが多い', opts:['主母音（後ろの母音：hòa, thủy など）につけることが多い','必ず最初の子音の上につける','単語の一番最後の文字につける','声調記号は省略してもよい'], note:'教科書や公文書では hòa / hoà の両表記が見られますが、発音は同じです。'}
+    ]
+  },
+  {
+    id:'w1_core_vocab', world:1, code:'WORLD 01 · STAGE 03', title:'📖 必須基礎語彙・人称代名詞（25語）',
+    desc:'ベトナム語会話の要「相手との関係で変わる人称」と基本動詞・形容詞を完全網羅。', xp:15,
+    items:[
+      {id:'v1', q:'anh / chị', speak:'anh', sub:'自分より少し年上の男性／女性への呼びかけは？', a:'年上男性＝anh ／ 年上女性＝chị', opts:['年上男性＝anh ／ 年上女性＝chị','年上男性＝em ／ 年上女性＝cô','年上男性＝ông ／ 年上女性＝bà','どちらも tôi だけで呼ぶ'], note:'カフェ店員や初対面の相手にも年齢感に合わせて anh / chị / em を使います。'},
+      {id:'v2', q:'em', speak:'em', sub:'「em」を使う適切な相手は？', a:'自分より年下の相手（男女共通）または恋人同士', opts:['自分より年下の相手（男女共通）または恋人同士','自分より年上の男性のみ','祖父母世代の高齢者','初対面の上司'], note:'年下に対しては自分が anh/chị になり、相手を em と呼びます。'},
+      {id:'v3', q:'được', speak:'được', sub:'動詞の後ろにつく「được」の基本イメージは？', a:'「〜できる・可能・OKである」', opts:['「〜できる・可能・OKである」','「〜してはいけない・禁止」','「〜したことがある（経験）」','「〜するつもりだ（未来）」'], note:'例：Ăn được（食べられる）、Được không?（いいですか？）。'},
+      {id:'v4', q:'rồi', speak:'rồi', sub:'文末につく「rồi」の意味は？', a:'「もう〜した（完了・変化）」', opts:['「もう〜した（完了・変化）」','「まだ〜していない」','「たぶん〜だろう」','「〜しないでください」'], note:'例：Tôi ăn rồi.（もう食べました）。否定の「まだ」は chưa を使います。'},
+      {id:'v5', q:'chưa', speak:'chưa', sub:'文末の疑問「... chưa?」の意味は？', a:'「もう〜しましたか？（まだですか？）」', opts:['「もう〜しましたか？（まだですか？）」','「なぜ〜したのですか？」','「どこで〜しますか？」','「いくらですか？」'], note:'例：Bạn ăn cơm chưa?（もうご飯食べましたか？）は定番の挨拶です。'},
+      {id:'v6', q:'đang', speak:'đang', sub:'動詞の前に置く「đang」の働きは？', a:'「今〜しているところだ（進行形）」', opts:['「今〜しているところだ（進行形）」','「かつて〜していた（過去）」','「必ず〜する（義務）」','「〜し終わった（完了）」'], note:'例：Tôi đang học tiếng Việt.（私は今ベトナム語を勉強しています）。'},
+      {id:'v7', q:'sẽ', speak:'sẽ', sub:'動詞の前に置く「sẽ」の働きは？', a:'「これから〜するつもりだ・〜だろう（未来）」', opts:['「これから〜するつもりだ・〜だろう（未来）」','「すでに〜した（過去）」','「〜できない（不可能）」','「〜したばかりだ」'], note:'例：Tháng 1 năm sau tôi sẽ đi Đà Nẵng.（来年1月にダナンへ行きます）。'},
+      {id:'v8', q:'muốn', speak:'muốn', sub:'「muốn + 動詞」の意味は？', a:'「〜したい（願望）」', opts:['「〜したい（願望）」','「〜しなければならない（義務）」','「〜すべきだ（助言）」','「〜し終える」'], note:'例：Tôi muốn sống ở Đà Nẵng.（私はダナンに住みたいです）。'},
+      {id:'v9', q:'cần', speak:'cần', sub:'「cần」の意味は？', a:'「必要とする・〜する必要がある」', opts:['「必要とする・〜する必要がある」','「嫌いである」','「忘れる」','「急ぐ」'], note:'例：Tôi cần Wi-Fi mạnh.（強いWi-Fiが必要です）。'},
+      {id:'v10', q:'biết', speak:'biết', sub:'「biết」の意味は？', a:'「知っている・（習得して）できる」', opts:['「知っている・（習得して）できる」','「買う」','「食べる」','「歩く」'], note:'Không biết（知りません）、Biết rồi（わかりました）。'},
+      {id:'v11', q:'hiểu', speak:'hiểu', sub:'「hiểu」の意味は？', a:'「理解する・わかる」', opts:['「理解する・わかる」','「教える」','「質問する」','「予約する」'], note:'Anh hiểu không?（わかりますか？）→ Tôi hiểu rồi.（理解しました）。'},
+      {id:'v12', q:'nói', speak:'nói', sub:'「nói」の意味は？', a:'「話す・言う」', opts:['「話す・言う」','「聞く」','「書く」','「読む」'], note:'Nói tiếng Việt（ベトナム語を話す）、Nói chậm thôi（ゆっくり話してください）。'},
+      {id:'v13', q:'nghe', speak:'nghe', sub:'「nghe」の意味は？', a:'「聞く・聴く」', opts:['「聞く・聴く」','「見る」','「嗅ぐ」','「触る」'], note:'Nghe rõ không?（はっきり聞こえますか？）。'},
+      {id:'v14', q:'đắt / mắc', speak:'đắt', sub:'値段が「高い」を表す言葉は？（北部／南部・中部）', a:'北部＝đắt ／ 南部・中部＝mắc', opts:['北部＝đắt ／ 南部・中部＝mắc','どちらも rẻ','どちらも lớn','どちらも nặng'], note:'ダナン（中部）やホーチミンでは「mắc quá!（高すぎる！）」がよく使われます。'},
+      {id:'v15', q:'rẻ', speak:'rẻ', sub:'「rẻ」の意味は？', a:'「（値段が）安い」', opts:['「（値段が）安い」','「重い」','「遠い」','「難しい」'], note:'Rẻ quá!（すごく安い！）。'},
+      {id:'v16', q:'gần / xa', speak:'gần', sub:'距離を表す「gần」と「xa」の意味は？', a:'gần＝近い ／ xa＝遠い', opts:['gần＝近い ／ xa＝遠い','gần＝速い ／ xa＝遅い','gần＝広い ／ xa＝狭い','gần＝新しい ／ xa＝古い'], note:'Gần biển（海の近く）、Không xa lắm（それほど遠くない）。'},
+      {id:'v17', q:'nóng / lạnh', speak:'nóng', sub:'気温や飲み物の「nóng」と「lạnh」は？', a:'nóng＝暑い・熱い ／ lạnh＝寒い・冷たい', opts:['nóng＝暑い・熱い ／ lạnh＝寒い・冷たい','nóng＝甘い ／ lạnh＝辛い','nóng＝明るい ／ lạnh＝暗い','nóng＝多い ／ lạnh＝少ない'], note:'Cà phê nóng（ホットコーヒー）、Nước lạnh（冷たい水）。'},
+      {id:'v18', q:'ngon', speak:'ngon', sub:'食事の感想で最も使う「ngon」の意味は？', a:'「おいしい」', opts:['「おいしい」','「まずい」','「辛い」','「満腹だ」'], note:'Ngon quá!（めっちゃおいしい！）、Ăn ngon miệng nhé（召し上がれ）。'},
+      {id:'v19', q:'bận / rảnh', speak:'rảnh', sub:'予定を表す「bận」と「rảnh」は？', a:'bận＝忙しい ／ rảnh＝暇だ・時間が空いている', opts:['bận＝忙しい ／ rảnh＝暇だ・時間が空いている','bận＝眠い ／ rảnh＝元気だ','bận＝高い ／ rảnh＝低い','bận＝難しい ／ rảnh＝簡単だ'], note:'Hôm nay em có rảnh không?（今日時間ある？）。'},
+      {id:'v20', q:'mệt / khỏe', speak:'khỏe', sub:'体調を表す「mệt」と「khỏe」は？', a:'mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ', opts:['mệt＝疲れた・しんどい ／ khỏe＝元気だ・健康だ','mệt＝嬉しい ／ khỏe＝悲しい','mệt＝暑い ／ khỏe＝涼しい','mệt＝空腹 ／ khỏe＝満腹'], note:'Anh có khỏe không?（お元気ですか？）→ Tôi khỏe.（元気です）。'},
+      {id:'v21', q:'hôm nay / ngày mai / hôm qua', speak:'hôm nay', sub:'時間の言葉の正しい組み合わせは？', a:'hôm nay＝今日 ／ ngày mai＝明日 ／ hôm qua＝昨日', opts:['hôm nay＝今日 ／ ngày mai＝明日 ／ hôm qua＝昨日','hôm nay＝明日 ／ ngày mai＝昨日 ／ hôm qua＝今日','hôm nay＝今年 ／ ngày mai＝来年 ／ hôm qua＝去年','hôm nay＝朝 ／ ngày mai＝昼 ／ hôm qua＝夜'], note:'Hẹn gặp lại ngày mai（また明日会いましょう）。'},
+      {id:'v22', q:'bao nhiêu', speak:'bao nhiêu', sub:'疑問詞「bao nhiêu」の使い方は？', a:'「いくら・いくつ（数量や値段を尋ねる）」', opts:['「いくら・いくつ（数量や値段を尋ねる）」','「どこへ行くか」','「誰と会うか」','「なぜそうなのか」'], note:'Cái này bao nhiêu tiền?（これはいくらですか？）。'},
+      {id:'v23', q:'ở đâu', speak:'ở đâu', sub:'疑問詞「ở đâu」の意味は？', a:'「どこに・どこで」', opts:['「どこに・どこで」','「いつ」','「どうやって」','「どのくらい」'], note:'Nhà vệ sinh ở đâu?（トイレはどこですか？）。'},
+      {id:'v24', q:'tại sao / vì sao', speak:'tại sao', sub:'疑問詞「tại sao」の意味は？', a:'「なぜ・どうして」', opts:['「なぜ・どうして」','「いくら」','「誰」','「どれ」'], note:'答えるときは「Tại vì ...（なぜなら〜だから）」を使います。'},
+      {id:'v25', q:'như thế nào', speak:'như thế nào', sub:'文末の「như thế nào?」の意味は？', a:'「どのような・どうですか？」', opts:['「どのような・どうですか？」','「何時ですか？」','「何人ですか？」','「どこから来ましたか？」'], note:'Cuộc sống ở Đà Nẵng như thế nào?（ダナンでの生活はどうですか？）。'}
+    ]
+  },
 
-const defaultState={xp:0,done:0,streak:0,best:0,weak:[]};
-const state={...defaultState,...JSON.parse(localStorage.getItem('vqState')||'{}')};
-if(!Array.isArray(state.weak))state.weak=[];
+  // WORLD 02: ダナン日常生活サバイバル (合計 30項目)
+  {
+    id:'w2_food', world:2, code:'WORLD 02 · STAGE 01', title:'🍜 カフェ・ローカル食堂マスター',
+    desc:'注文・氷や辛さの微調整・おすすめ確認・お会計まで迷わずこなす。', xp:20,
+    items:[
+      {id:'f1', q:'Cho tôi một cà phê sữa đá.', speak:'Cho tôi một cà phê sữa đá.', sub:'カフェでの定番注文フレーズの意味は？', a:'アイスミルクコーヒーを1つください。', opts:['アイスミルクコーヒーを1つください。','ホットブラックコーヒーを2つください。','お水とおしぼりをください。','メニューを見せてください。'], note:'練乳入りのベトナムコーヒー。ブラックは cà phê đen đá です。'},
+      {id:'f2', q:'Ít đá, ít đường được không?', speak:'Ít đá, ít đường được không?', sub:'ドリンクのカスタム注文の意味は？', a:'氷少なめ、砂糖少なめにできますか？', opts:['氷少なめ、砂糖少なめにできますか？','氷をたくさん入れてください。','テイクアウトでお願いします。','ストローをもう1本ください。'], note:'ít＝少ない、nhiều＝多い、không đường＝無糖。'},
+      {id:'f3', q:'Món này có cay không? Đừng bỏ ớt nhé.', speak:'Món này có cay không? Đừng bỏ ớt nhé.', sub:'食堂で辛さを確認・調整するフレーズは？', a:'この料理は辛いですか？唐辛子は入れないでね。', opts:['この料理は辛いですか？唐辛子は入れないでね。','もっと辛くしてください。','パクチーを大盛りにしてください。','一番人気の料理は何ですか？'], note:'ớt＝唐辛子、rau mùi / ngò＝パクチー（中部・南部では ngò がよく通じます）。'},
+      {id:'f4', q:'Quán mình có món gì ngon nhất?', speak:'Quán mình có món gì ngon nhất?', sub:'店員さんにおすすめを聞くフレーズの意味は？', a:'このお店で一番おいしい料理は何ですか？', opts:['このお店で一番おいしい料理は何ですか？','営業時間は何時までですか？','カード払いはできますか？','席は空いていますか？'], note:'ダナンなら Mì Quảng（ミークアン）や Bánh xèo（バインセオ）が名物です。'},
+      {id:'f5', q:'Tính tiền cho anh nhé!', speak:'Tính tiền cho anh nhé!', sub:'食後にお会計を頼む自然な言い方は？', a:'お会計をお願いします！', opts:['お会計をお願いします！','おかわりをください！','袋に入れてください！','ごちそうさまでした！'], note:'中部・南部では「Tính tiền」、北部では「Thanh toán」もよく使います。'},
+      {id:'f6', q:'Mang về được không em?', speak:'Mang về được không em?', sub:'持ち帰り（テイクアウト）を頼む表現は？', a:'持ち帰りにできますか？', opts:['持ち帰りにできますか？','ここで食べていきます。','温め直してもらえますか？','割り箸をください。'], note:'mang về＝持ち帰る、ăn tại chỗ＝店内で食べる。'},
+      {id:'f7', q:'Cho tôi thêm một chén nước mắm.', speak:'Cho tôi thêm một chén nước mắm.', sub:'調味料の追加を頼むフレーズの意味は？', a:'ヌクマム（魚醤）をもう1小皿ください。', opts:['ヌクマム（魚醤）をもう1小皿ください。','氷をもう1杯ください。','おしぼりをもう1枚ください。','領収書をください。'], note:'thêm＝追加で、nước tương＝醤油、tương ớt＝チリソース。'},
+      {id:'f8', q:'Tôi bị dị ứng với đậu phộng.', speak:'Tôi bị dị ứng với đậu phộng.', sub:'アレルギーを伝える重要な表現は？', a:'私はピーナッツアレルギーがあります。', opts:['私はピーナッツアレルギーがあります。','私はピーナッツが大好きです。','ピーナッツを別皿にしてください。','この料理には何が入っていますか？'], note:'bị dị ứng với 〜 ＝ 〜にアレルギーがある。命を守る大事な表現です。'},
+      {id:'f9', q:'Quán có thanh toán bằng thẻ hoặc chuyển khoản không?', speak:'Quán có thanh toán bằng thẻ hoặc chuyển khoản không?', sub:'支払い方法を確認するフレーズの意味は？', a:'カード払い、または銀行振込（QR決済）は使えますか？', opts:['カード払い、または銀行振込（QR決済）は使えますか？','現金しか使えませんか？','お釣りは要りません。','割引はありますか？'], note:'ベトナムではVietQRでの銀行振込決済（chuyển khoản）が屋台レベルまで普及しています。'},
+      {id:'f10', q:'Đồ ăn ở đây vừa rẻ vừa ngon!', speak:'Đồ ăn ở đây vừa rẻ vừa ngon!', sub:'「vừa A vừa B」を使った褒め言葉の意味は？', a:'ここの料理は安いしおいしい！', opts:['ここの料理は安いしおいしい！','ここの料理は高いけどおいしい。','ここの料理は安いが量が少ない。','ここの料理は少し塩辛い。'], note:'vừa A vừa B ＝ AでもありBでもある（両立を表す重要構文）。'}
+    ]
+  },
+  {
+    id:'w2_stay_move', world:2, code:'WORLD 02 · STAGE 02', title:'🏠 ダナン住まい・内見・移動',
+    desc:'28泊滞在や長期移住の下見で必須となる、物件条件・Wi-Fi・Grab移動の実戦会話。', xp:20,
+    items:[
+      {id:'s1', q:'Phòng này thuê một tháng bao nhiêu tiền?', speak:'Phòng này thuê một tháng bao nhiêu tiền?', sub:'アパート・ホテルの家賃を聞く表現は？', a:'この部屋は1か月借りるといくらですか？', opts:['この部屋は1か月借りるといくらですか？','1泊の料金はいくらですか？','デポジットはいくら必要ですか？','いつから入居できますか？'], note:'thuê phòng＝部屋を借りる。長期滞在交渉の基本フレーズです。'},
+      {id:'s2', q:'Giá này đã bao gồm tiền điện, nước và Wi-Fi chưa?', speak:'Giá này đã bao gồm tiền điện, nước và Wi-Fi chưa?', sub:'共益費・光熱費の確認フレーズの意味は？', a:'この料金には電気代・水道代・Wi-Fi代が含まれていますか？', opts:['この料金には電気代・水道代・Wi-Fi代が含まれていますか？','電気代は1kWhあたりいくらですか？','Wi-Fiのパスワードを教えてください。','水道水は飲めますか？'], note:'bao gồm＝含む。ベトナム賃貸では電気代（tiền điện）が別請求のことが多いです。'},
+      {id:'s3', q:'Tôi làm việc online nên cần Wi-Fi mạnh và ổn định.', speak:'Tôi làm việc online nên cần Wi-Fi mạnh và ổn định.', sub:'リモートワーク環境を伝える表現の意味は？', a:'オンラインで仕事をするので、強くて安定したWi-Fiが必要です。', opts:['オンラインで仕事をするので、強くて安定したWi-Fiが必要です。','仕事用のデスクと椅子を買いたいです。','近くにコワーキングスペースはありますか？','SIMカードを契約したいです。'], note:'ổn định＝安定した。AI開発やリモート作業をする社長の必須フレーズ！'},
+      {id:'s4', q:'Xung quanh đây có ồn ào vào ban đêm không?', speak:'Xung quanh đây có ồn ào vào ban đêm không?', sub:'周辺環境（騒音）を確認するフレーズは？', a:'この周辺は夜間にうるさくなりますか？', opts:['この周辺は夜間にうるさくなりますか？','近くにコンビニやスーパーはありますか？','治安は良いですか？','朝は何時から開いていますか？'], note:'ồn ào＝うるさい（カラオケ騒音や工事音の確認はベトナム物件選びで超重要）。'},
+      {id:'s5', q:'Từ đây đi bộ ra bãi biển Mỹ Khê mất bao lâu?', speak:'Từ đây đi bộ ra bãi biển Mỹ Khê mất bao lâu?', sub:'ダナンのミーケービーチまでの距離を聞く表現は？', a:'ここからミーケービーチまで歩いてどのくらいかかりますか？', opts:['ここからミーケービーチまで歩いてどのくらいかかりますか？','ビーチまでバイクで送ってもらえますか？','海で泳ぐのは安全ですか？','一番近い橋はどこですか？'], note:'đi bộ＝徒歩で、mất bao lâu＝どのくらい時間がかかる。'},
+      {id:'s6', q:'Anh thả tôi ở góc đường phía trước nhé.', speak:'Anh thả tôi ở góc đường phía trước nhé.', sub:'Grabやタクシーの運転手に降車場所を伝える表現は？', a:'前の通りの角で降ろしてくださいね。', opts:['前の通りの角で降ろしてくださいね。','もう少しスピードを落としてください。','ここで10分ほど待っていてください。','エアコンをもう少し強くしてください。'], note:'thả tôi ở 〜 ＝ 私を〜で降ろす。Grab移動で毎日使える超実用フレーズ。'},
+      {id:'s7', q:'Tôi muốn đặt xe đi sân bay Đà Nẵng lúc 7 giờ sáng.', speak:'Tôi muốn đặt xe đi sân bay Đà Nẵng lúc 7 giờ sáng.', sub:'空港送迎の予約フレーズの意味は？', a:'朝7時にダナン空港行きの車を手配したいです。', opts:['朝7時にダナン空港行きの車を手配したいです。','ダナン空港から市内までいくらですか？','フライトが2時間遅れています。','荷物を預かってもらえますか？'], note:'đặt xe＝車を手配・予約する、sân bay＝空港。'},
+      {id:'s8', q:'Máy lạnh trong phòng hình như không mát lắm.', speak:'Máy lạnh trong phòng hình như không mát lắm.', sub:'設備の不具合をオーナーに伝える表現は？', a:'部屋のエアコンがあまり冷えないようです。', opts:['部屋のエアコンがあまり冷えないようです。','エアコンのリモコンが見つかりません。','お湯が出なくなりました。','鍵が閉まりにくいです。'], note:'máy lạnh（南部・中部）／điều hòa（北部）＝エアコン。hình như ＝ 〜のようだ。'},
+      {id:'s9', q:'Ở đây có dịch vụ giặt ủi không?', speak:'Ở đây có dịch vụ giặt ủi không?', sub:'長期滞在での洗濯サービス確認は？', a:'ここにはランドリー（洗濯・アイロン）サービスがありますか？', opts:['ここにはランドリー（洗濯・アイロン）サービスがありますか？','洗濯機は共用ですか？','洗剤はどこで買えますか？','クリーニングは何日かかりますか？'], note:'giặt ủi（南部・中部）／giặt là（北部）＝洗濯・クリーニング。'},
+      {id:'s10', q:'Nếu ở dài hạn thì có giảm giá được không?', speak:'Nếu ở dài hạn thì có giảm giá được không?', sub:'長期滞在の割引交渉フレーズの意味は？', a:'もし長期で滞在する場合、割引してもらえますか？', opts:['もし長期で滞在する場合、割引してもらえますか？','契約書を英語で作ってもらえますか？','途中で解約したら返金されますか？','友人を部屋に呼んでもいいですか？'], note:'ở dài hạn＝長期滞在する、giảm giá＝値下げ・割引する。'}
+    ]
+  },
+  {
+    id:'w2_clinic_shop', world:2, code:'WORLD 02 · STAGE 03', title:'🏥 薬局・病院・買い物トラブル対応',
+    desc:'体調不良時の症状説明、薬局での相談、買い物でのサイズ・交換交渉をマスター。', xp:20,
+    items:[
+      {id:'c1', q:'Tôi bị đau bụng và hơi sốt từ hôm qua.', speak:'Tôi bị đau bụng và hơi sốt từ hôm qua.', sub:'薬局や病院で症状を伝えるフレーズの意味は？', a:'昨日からお腹が痛くて、少し熱があります。', opts:['昨日からお腹が痛くて、少し熱があります。','頭が痛くて咳が止まりません。','食後に飲む薬をください。','日本の保険が使えますか？'], note:'đau bụng＝腹痛、sốt＝熱がある、đau đầu＝頭痛。'},
+      {id:'c2', q:'Thuốc này uống ngày mấy lần, trước hay sau bữa ăn?', speak:'Thuốc này uống ngày mấy lần, trước hay sau bữa ăn?', sub:'薬の飲み方を確認するフレーズの意味は？', a:'この薬は1日何回、食前と食後のどちらに飲みますか？', opts:['この薬は1日何回、食前と食後のどちらに飲みますか？','この薬は眠くなりますか？','水なしで飲んでも大丈夫ですか？','3日分の薬を出してください。'], note:'trước bữa ăn＝食前、sau bữa ăn＝食後。'},
+      {id:'c3', q:'Có cái nào cỡ lớn hơn một chút không?', speak:'Có cái nào cỡ lớn hơn một chút không?', sub:'服や日用品の買い物でサイズを聞く表現は？', a:'もう少し大きいサイズはありますか？', opts:['もう少し大きいサイズはありますか？','別の色はありますか？','試着してみてもいいですか？','少し安くしてもらえませんか？'], note:'cỡ / size＝サイズ、lớn hơn＝より大きい、nhỏ hơn＝より小さい。'},
+      {id:'c4', q:'Tôi muốn đổi cái này vì bị lỗi.', speak:'Tôi muốn đổi cái này vì bị lỗi.', sub:'不良品の交換を頼む表現の意味は？', a:'不具合があるので、これを交換したいです。', opts:['不具合があるので、これを交換したいです。','返品して返金してほしいです。','プレゼント用に包んでください。','保証書をつけてください。'], note:'đổi＝交換する、bị lỗi＝エラー・不具合がある。'},
+      {id:'c5', q:'Làm ơn nói chậm lại và viết ra giúp tôi được không?', speak:'Làm ơn nói chậm lại và viết ra giúp tôi được không?', sub:'聞き取れないときの最強の助け舟フレーズは？', a:'すみませんが、ゆっくり話して書いてもらえますか？', opts:['すみませんが、ゆっくり話して書いてもらえますか？','英語を話せる人はいますか？','もう一度最初から説明してください。','翻訳アプリを使ってもいいですか？'], note:'ベトナム語は文字を見れば意味が推測しやすいので「書いてもらう」のは非常に有効です！'},
+      {id:'c6', q:'Tôi bị mất hộ chiếu, tôi cần đến đồn công an.', speak:'Tôi bị mất hộ chiếu, tôi cần đến đồn công an.', sub:'緊急時のトラブル申告フレーズの意味は？', a:'パスポートを紛失したので、警察署に行く必要があります。', opts:['パスポートを紛失したので、警察署に行く必要があります。','財布をタクシーに忘れました。','日本領事館の電話番号を教えてください。','ビザの延長手続きをしたいです。'], note:'hộ chiếu＝パスポート、bị mất＝紛失する、công an＝警察。'},
+      {id:'c7', q:'Bạn có thể xuất hóa đơn đỏ cho tôi không?', speak:'Bạn có thể xuất hóa đơn đỏ cho tôi không?', sub:'経費精算などで正式な領収書を求める表現は？', a:'正式な領収書（レッドインボイス）を発行してもらえますか？', opts:['正式な領収書（レッドインボイス）を発行してもらえますか？','レシートは要りません。','会社の住所と税コードを書きます。','分割払いはできますか？'], note:'ベトナムの公式VAT領収書は「hóa đơn đỏ（レッドインボイス）」と呼ばれます。'},
+      {id:'c8', q:'Ở gần đây có tiệm cắt tóc nào tốt không?', speak:'Ở gần đây có tiệm cắt tóc nào tốt không?', sub:'地元の理髪店・美容室を探すフレーズは？', a:'この近くに良い理髪店はありますか？', opts:['この近くに良い理髪店はありますか？','シャンプーとマッサージもお願いします。','前髪は切らないでください。','予約なしでも入れますか？'], note:'tiệm cắt tóc＝理髪店・床屋。ローカル理髪店は耳かきや顔剃りも充実しています。'},
+      {id:'c9', q:'Mạng 4G ở đây yếu quá, tôi không vào được internet.', speak:'Mạng 4G ở đây yếu quá, tôi không vào được internet.', sub:'通信トラブルを伝えるフレーズの意味は？', a:'ここは4G回線が弱すぎて、インターネットに繋がりません。', opts:['ここは4G回線が弱すぎて、インターネットに繋がりません。','データ容量を追加チャージしたいです。','テザリングの調子が悪いです。','新しいSIMカードを買いたいです。'], note:'mạng yếu＝回線が弱い、không vào được＝アクセスできない。'},
+      {id:'c10', q:'Cảm ơn bạn đã nhiệt tình giúp đỡ tôi!', speak:'Cảm ơn bạn đã nhiệt tình giúp đỡ tôi!', sub:'親切にしてくれた相手への心のこもったお礼は？', a:'親身になって助けてくれて本当にありがとうございます！', opts:['親身になって助けてくれて本当にありがとうございます！','また今度お会いしましょう。','お気をつけてお帰りください。','いつでも連絡してくださいね。'], note:'nhiệt tình＝熱心な・親身な、giúp đỡ＝助ける。距離が一気に縮まる一言です。'}
+    ]
+  },
 
-let quiz=[],idx=0,correct=0,mode='';
-let currentSpeakText='';
-
-function showToast(msg){
-  const t=document.createElement('div');
-  t.className='toast';
-  t.textContent=msg;
-  document.body.appendChild(t);
-  setTimeout(()=>t.remove(),2100);
-}
-
-function save(){
-  localStorage.setItem('vqState',JSON.stringify(state));
-  renderStats();
-}
-
-function renderStats(){
-  document.getElementById('xp').textContent=state.xp;
-  document.getElementById('done').textContent=state.done;
-  document.getElementById('streak').textContent=state.streak;
-  document.getElementById('weakCount').textContent=state.weak.length;
-  document.getElementById('level').textContent=1+Math.floor(state.xp/100);
-}
-renderStats();
-
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-
-function speakText(text){
-  if(!('speechSynthesis' in window) || !text){
-    showToast('この端末では音声読み上げが利用できません');
-    return;
+  // WORLD 03: 1級合格レベル 実践文法・長文・敬語 (合計 25項目)
+  {
+    id:'w3_grammar', world:3, code:'WORLD 03 · STAGE 01', title:'📐 1級重要文型・複文構文（15選）',
+    desc:'試験の文法・読解で差がつく接続詞・譲歩・仮定・使役・受身表現を完全制覇。', xp:25,
+    items:[
+      {id:'g1', q:'Mặc dù ... nhưng ...', speak:'Mặc dù trời mưa nhưng tôi vẫn đi.', sub:'譲歩を表す「Mặc dù A nhưng B」の意味は？', a:'たとえAであっても、それでもBだ（AにもかかわらずB）', opts:['たとえAであっても、それでもBだ（AにもかかわらずB）','AすればするほどBだ','AだけでなくBもまた','もしAならば必ずBだ'], note:'1級頻出構文。後半に「vẫn（依然として・それでも）」がよく伴います。'},
+      {id:'g2', q:'Không những ... mà còn ...', speak:'Anh ấy không những giỏi tiếng Việt mà còn biết tiếng Thái.', sub:'累加を表す「Không những A mà còn B」の意味は？', a:'Aだけでなく、さらにBでもある', opts:['Aだけでなく、さらにBでもある','AかBのどちらか一方','AではなくてBだ','Aする前にBする'], note:'文章でも会話でも頻出の最重要相関接続詞です。'},
+      {id:'g3', q:'Càng ... càng ...', speak:'Càng học tiếng Việt càng thấy thú vị.', sub:'比例変化を表す「Càng A càng B」の意味は？', a:'Aすればするほど、ますますBだ', opts:['Aすればするほど、ますますBだ','Aした途端にBした','AするくらいならBする','AしたせいでBになった'], note:'例：Càng học càng giỏi（勉強すればするほど上手になる）。'},
+      {id:'g4', q:'Nhờ ... mà ...', speak:'Nhờ có bạn giúp đỡ mà công việc đã hoàn thành.', sub:'プラスの原因を表す「Nhờ A mà B」の意味は？', a:'Aのおかげで、Bという良い結果になった', opts:['Aのおかげで、Bという良い結果になった','AのせいでBという悪い結果になった','AにもかかわらずBだ','AするためにBする'], note:'良い結果には「Nhờ（〜のおかげで）」、悪い結果には「Tại / Do（〜のせいで）」を使い分けます。'},
+      {id:'g5', q:'Do / Vì ... nên ...', speak:'Vì thời tiết xấu nên chuyến bay bị hoãn.', sub:'因果関係を表す「Vì A nên B」の意味は？', a:'Aなので（理由）、Bだ（結果）', opts:['Aなので（理由）、Bだ（結果）','Aである限りBだ','AするたびにBする','Aとは逆にBだ'], note:'「bị hoãn（延期・遅延される）」のようにネガティブな受身には bị を使います。'},
+      {id:'g6', q:'được vs bị（受身・結果の使い分け）', speak:'Tôi được khen.', sub:'1級文法で厳密に問われる「được」と「bị」の使い分けは？', a:'望ましい・プラスの出来事には được、不利益・マイナスの出来事には bị', opts:['望ましい・プラスの出来事には được、不利益・マイナスの出来事には bị','過去形には được、未来形には bị','人に対しては được、物に対しては bị','話し言葉では được、書き言葉では bị'], note:'例：được tăng lương（昇給される）、bị cảm（風邪をひく）。'},
+      {id:'g7', q:'Trừ khi ... nếu không thì ...', speak:'Trừ khi trời bão, nếu không thì chúng tôi vẫn khởi hành.', sub:'条件を表す「Trừ khi A」の意味は？', a:'Aでない限り（〜を除いて）', opts:['Aでない限り（〜を除いて）','Aするとすぐに','Aである以上は','Aに違いない'], note:'長文読解で条件分岐を正確に読み取るための必須表現です。'},
+      {id:'g8', q:'Hễ ... là ...', speak:'Hễ rảnh là tôi lại luyện nghe tiếng Việt.', sub:'習慣的条件を表す「Hễ A là B」の意味は？', a:'Aしさえすれば（Aするたびに）いつもBだ', opts:['Aしさえすれば（Aするたびに）いつもBだ','AしたばかりでBだ','AするふりをしてBする','Aする代わりにBする'], note:'後ろに「lại（また〜する）」を伴うことが多い重要文型です。'},
+      {id:'g9', q:'Đáng lẽ ra ... nhưng ...', speak:'Đáng lẽ ra hôm qua tôi đã đến nhưng bận quá.', sub:'反事実・後悔を表す「Đáng lẽ ra ...」の意味は？', a:'本来なら〜すべきだった（〜するはずだった）のに', opts:['本来なら〜すべきだった（〜するはずだった）のに','最初から〜するつもりはなかった','これから〜する予定だ','偶然〜することになった'], note:'1級リスニングの会話問題で話者の意図を問う際によく出題されます。'},
+      {id:'g10', q:'Chẳng qua là ... mà thôi', speak:'Chẳng qua là tôi muốn thử sức mình mà thôi.', sub:'「Chẳng qua là ... mà thôi」のニュアンスは？', a:'要するに（ただ）〜に過ぎない', opts:['要するに（ただ）〜に過ぎない','まさか〜だとは思わなかった','どうしても〜しなければならない','〜である可能性が高い'], note:'謙遜や理由の本質を軽く述べる際に使われる上級口語・文章表現です。'},
+      {id:'g11', q:'Vừa mới ... thì ...', speak:'Tôi vừa mới ra khỏi nhà thì trời đổ mưa.', sub:'「Vừa mới A thì B」の意味は？', a:'ちょうどAしたばかりのところに、Bが起きた', opts:['ちょうどAしたばかりのところに、Bが起きた','Aしながら同時にBする','Aする前からBだった','AとBのどちらも同じだ'], note:'動作の直後に別の出来事が起きるタイミングを表します。'},
+      {id:'g12', q:'Đối với ...', speak:'Đối với người Việt Nam, gia đình rất quan trọng.', sub:'前置詞句「Đối với A」の意味は？', a:'Aに対して・Aにとっては（立場や対象の提示）', opts:['Aに対して・Aにとっては（立場や対象の提示）','Aのおかげで','Aの代わりに','Aにもかかわらず'], note:'小論文やスピーチで意見を述べる際の定番の書き出しです。'},
+      {id:'g13', q:'Tuy nhiên / Thế nhưng', speak:'Công việc hơi vất vả, tuy nhiên thu nhập rất tốt.', sub:'文頭で逆接を表す「Tuy nhiên」の働きは？', a:'しかしながら・とはいえ（書き言葉・フォーマル寄り）', opts:['しかしながら・とはいえ（書き言葉・フォーマル寄り）','したがって・ゆえに','たとえば・具体的には','すなわち・言い換えると'], note:'会話の「nhưng mà」に対し、ニュースや論説文では「Tuy nhiên」が多用されます。'},
+      {id:'g14', q:'Sở dĩ ... là vì ...', speak:'Sở dĩ tôi học tiếng Việt là vì muốn sống ở Đà Nẵng.', sub:'理由を強調する「Sở dĩ A là vì B」の意味は？', a:'Aである理由は、まさにBだからだ', opts:['Aである理由は、まさにBだからだ','AするくらいならBした方がよい','AしたにもかかわらずBだった','AとBは全く関係がない'], note:'1級読解・作文で因果関係を論理的に説明する際の必須構文です。'},
+      {id:'g15', q:'Không những thế / Hơn nữa', speak:'Thành phố này sạch đẹp, hơn nữa người dân rất thân thiện.', sub:'接続詞「Hơn nữa」の意味は？', a:'その上・さらに（追加の根拠を挙げる）', opts:['その上・さらに（追加の根拠を挙げる）','それどころか逆に','つまり要するに','いずれにせよ'], note:'長文で筆者の主張を補強する段落の冒頭によく現れます。'}
+    ]
+  },
+  {
+    id:'w3_advanced_vocab', world:3, code:'WORLD 03 · STAGE 02', title:'📰 1級ビジネス・社会・抽象語彙（10選）',
+    desc:'ニュース・契約・ビジネス議論・文化理解に必要な漢越語と慣用表現。', xp:25,
+    items:[
+      {id:'a1', q:'hợp đồng / điều khoản', speak:'hợp đồng', sub:'賃貸やビジネスで頻出する「hợp đồng」と「điều khoản」は？', a:'hợp đồng＝契約・契約書 ／ điều khoản＝条項・条件', opts:['hợp đồng＝契約・契約書 ／ điều khoản＝条項・条件','hợp đồng＝領収書 ／ điều khoản＝割引率','hợp đồng＝観光ビザ ／ điều khoản＝滞在期限','hợp đồng＝銀行口座 ／ điều khoản＝手数料'], note:'ký hợp đồng（契約に署名する）は移住・ビジネス両面で必須です。'},
+      {id:'a2', q:'thủ tục / giấy tờ', speak:'thủ tục', sub:'行政・銀行・滞在登録で使う「thủ tục」と「giấy tờ」は？', a:'thủ tục＝手続き ／ giấy tờ＝書類一式', opts:['thủ tục＝手続き ／ giấy tờ＝書類一式','thủ tục＝手数料 ／ giấy tờ＝現金','thủ tục＝交通ルール ／ giấy tờ＝運転免許','thủ tục＝不動産 ／ giấy tờ＝家具'], note:'làm thủ tục（手続きをする）、giấy tờ tùy thân（身分証明書）。'},
+      {id:'a3', q:'kinh nghiệm / trải nghiệm', speak:'trải nghiệm', sub:'「kinh nghiệm」と「trải nghiệm」のニュアンスの違いは？', a:'kinh nghiệm＝（仕事・技能の）経験・ノウハウ ／ trải nghiệm＝（実体験としての）体験', opts:['kinh nghiệm＝（仕事・技能の）経験・ノウハウ ／ trải nghiệm＝（実体験としての）体験','kinh nghiệm＝失敗 ／ trải nghiệm＝成功','kinh nghiệm＝理論 ／ trải nghiệm＝空想','どちらも全く同じ意味で区別はない'], note:'1級の語彙選択問題で狙われやすい類義語の使い分けです。'},
+      {id:'a4', q:'phát triển bền vững', speak:'phát triển bền vững', sub:'ニュースや経済記事の頻出語「phát triển bền vững」の意味は？', a:'持続可能な発展（サステナブルな成長）', opts:['持続可能な発展（サステナブルな成長）','急速なインフレ','人口減少対策','伝統文化の保護'], note:'phát triển＝発展する、bền vững＝堅固な・持続可能な。'},
+      {id:'a5', q:'môi trường sống', speak:'môi trường sống', sub:'「môi trường sống」の意味は？', a:'生活環境・居住環境', opts:['生活環境・居住環境','自然災害','交通渋滞','気候変動'], note:'Đà Nẵng có môi trường sống rất tốt.（ダナンは生活環境がとても良い）。'},
+      {id:'a6', q:'văn hóa / phong tục tập quán', speak:'phong tục tập quán', sub:'「phong tục tập quán」の意味は？', a:'風俗・習慣・しきたり', opts:['風俗・習慣・しきたり','観光名所','郷土料理','歴史的建造物'], note:'tập quán＝慣習。テト（旧正月）や地域のマナーを語る際に使います。'},
+      {id:'a7', q:'hiệu quả / năng suất', speak:'hiệu quả', sub:'仕事や学習の「hiệu quả」と「năng suất」の意味は？', a:'hiệu quả＝効果・効率 ／ năng suất＝生産性', opts:['hiệu quả＝効果・効率 ／ năng suất＝生産性','hiệu quả＝予算 ／ năng suất＝利益','hiệu quả＝納期 ／ năng suất＝品質','hiệu quả＝リスク ／ năng suất＝損失'], note:'học tập hiệu quả（効率的に学習する）、tăng năng suất（生産性を上げる）。'},
+      {id:'a8', q:'giải quyết vấn đề', speak:'giải quyết vấn đề', sub:'「giải quyết vấn đề」の意味は？', a:'問題を解決する', opts:['問題を解決する','問題を先送りにする','原因を隠す','責任を転嫁する'], note:'giải quyết＝解決する（漢越語：解決）、vấn đề＝問題（問題）。'},
+      {id:'a9', q:'cơ hội / thách thức', speak:'cơ hội', sub:'「cơ hội」と「thách thức」のペアの意味は？', a:'cơ hội＝チャンス・機会 ／ thách thức＝課題・挑戦', opts:['cơ hội＝チャンス・機会 ／ thách thức＝課題・挑戦','cơ hội＝危険 ／ thách thức＝安全','cơ hội＝過去 ／ thách thức＝未来','cơ hội＝利益 ／ thách thức＝税金'], note:'cơ hội và thách thức（機会と課題）は1級読解の頻出フレーズです。'},
+      {id:'a10', q:'Nhập gia tùy tục', speak:'Nhập gia tùy tục', sub:'ベトナムのことわざ「Nhập gia tùy tục」の意味は？', a:'郷に入っては郷に従え', opts:['郷に入っては郷に従え','千里の道も一歩から','失敗は成功のもと','急がば回れ'], note:'1級の文化・慣用句問題で定番の四字熟語（漢越語：入家随俗）です。'}
+    ]
   }
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang='vi-VN';
-  u.rate=0.9;
-  window.speechSynthesis.speak(u);
+];
+
+// 全100項目のフラット配列生成
+const ALL_ITEMS = [];
+STAGES.forEach(st => {
+  st.items.forEach(it => {
+    ALL_ITEMS.push({
+      ...it,
+      stageId: st.id,
+      world: st.world,
+      stageTitle: st.title,
+      xp: st.xp
+    });
+  });
+});
+
+const GRAND_TOTAL = ALL_ITEMS.length; // 100
+
+// 状態管理
+const defaultState = {
+  xp: 0,
+  done: 0,
+  streak: 0,
+  best: 0,
+  mastered: [], // 正解して習得済みになった item.id の配列
+  weak: []      // 間違えて復習が必要な item.id の配列
+};
+const state = { ...defaultState, ...JSON.parse(localStorage.getItem('tlvState_v1') || '{}') };
+if (!Array.isArray(state.mastered)) state.mastered = [];
+if (!Array.isArray(state.weak)) state.weak = [];
+
+let quiz = [], idx = 0, correct = 0, currentMode = '', currentStageObj = null;
+let currentSpeakText = '';
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
 }
 
-function speakCurrent(){
-  if(currentSpeakText) speakText(currentSpeakText);
+function save() {
+  localStorage.setItem('tlvState_v1', JSON.stringify(state));
+  renderDashboard();
 }
 
-function buildLetterQuestions(count=5){
-  return shuffle(alphabet).slice(0,count).map(pair=>{
-    const upper=pair.split(' ')[0];
-    const opts=shuffle([pair,...shuffle(alphabet.filter(z=>z!==pair)).slice(0,3)]);
-    return {
-      key:'letter:'+pair,
-      q:upper,
-      speak:'',
-      sub:'この大文字に対応するペアを選ぼう',
-      a:pair,
-      opts,
-      note:'ベトナム語は29文字。声調記号や母音記号がつく文字も区別します。'
-    };
+function getRankInfo(pct) {
+  if (pct >= 100) return { title: '1級マスター', next: '🎉 全100項目 完全制覇達成！' };
+  if (pct >= 80)  return { title: '1級圏内', next: '次の称号：1級マスター（100%・あと' + (GRAND_TOTAL - state.mastered.length) + '項目）' };
+  if (pct >= 60)  return { title: '上級実戦', next: '次の称号：1級圏内（80%・あと' + (80 - state.mastered.length) + '項目）' };
+  if (pct >= 40)  return { title: '日常会話OK', next: '次の称号：上級実戦（60%・あと' + (60 - state.mastered.length) + '項目）' };
+  if (pct >= 20)  return { title: '初級突破', next: '次の称号：日常会話OK（40%・あと' + (40 - state.mastered.length) + '項目）' };
+  return { title: '入門', next: '次の称号：初級突破（20%・あと' + (20 - state.mastered.length) + '項目）' };
+}
+
+function renderDashboard() {
+  const mCount = state.mastered.length;
+  const remain = Math.max(0, GRAND_TOTAL - mCount);
+  const pct = Math.round((mCount / GRAND_TOTAL) * 100);
+  const rank = getRankInfo(pct);
+
+  document.getElementById('masteryPct').textContent = pct;
+  document.getElementById('masteredTotal').textContent = mCount;
+  document.getElementById('grandTotal').textContent = GRAND_TOTAL;
+  document.getElementById('masteryBar').style.width = pct + '%';
+
+  document.getElementById('remainCount').textContent = remain === 0 ? '🎉 全項目クリア！' : '残り ' + remain + ' 項目';
+  document.getElementById('estSessions').textContent = remain === 0 ? '完全制覇達成！' : 'あと約 ' + Math.ceil(remain / 5) + ' セット';
+  document.getElementById('nextMilestone').textContent = rank.next;
+
+  document.getElementById('rankTitle').textContent = rank.title;
+  document.getElementById('levelLabel').textContent = 'LV.' + (1 + Math.floor(state.xp / 100));
+
+  document.getElementById('xp').textContent = state.xp;
+  document.getElementById('done').textContent = state.done;
+  document.getElementById('streak').textContent = state.streak;
+  document.getElementById('weakCount').textContent = state.weak.length;
+
+  document.getElementById('unmasteredBadge').textContent = remain === 0 ? '達成済' : '残り ' + remain + ' 問';
+  document.getElementById('weakBadge').textContent = state.weak.length + ' 問';
+
+  renderStageCards();
+}
+
+function renderStageCards() {
+  [1, 2, 3].forEach(w => {
+    const container = document.getElementById('world' + w + 'Grid');
+    const stages = STAGES.filter(s => s.world === w);
+    container.innerHTML = stages.map(st => {
+      const total = st.items.length;
+      const clearedCount = st.items.filter(it => state.mastered.includes(it.id)).length;
+      const rem = total - clearedCount;
+      const pct = Math.round((clearedCount / total) * 100);
+      const isDone = rem === 0;
+      return `
+        <button class="stage ${isDone ? 'cleared' : ''}" onclick="startQuiz('${st.id}')">
+          <div>
+            <div class="stage-top">
+              <span class="num">${st.code}</span>
+              <span class="rem">${isDone ? '✅ 制覇済' : '残り ' + rem + ' / ' + total}</span>
+            </div>
+            <h3>${st.title}</h3>
+            <p>${st.desc}</p>
+          </div>
+          <div class="stage-foot">
+            <div class="mini-bar"><i style="width:${pct}%"></i></div>
+            <div class="reward">
+              <span>達成率 ${pct}%</span>
+              <span>+${st.xp} XP / 問</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
   });
 }
 
-function buildToneQuestions(count=5){
-  return shuffle(tones).slice(0,count).map(t=>({
-    key:'tone:'+t[0],
-    q:t[0]+' ('+t[3]+')',
-    speak:t[0],
-    sub:'この声調の名前は？',
-    a:t[1],
-    opts:shuffle([t[1],...shuffle(tones.filter(x=>x[1]!==t[1]).map(x=>x[1])).slice(0,3)]),
-    note:t[2]
-  }));
+renderDashboard();
+
+function shuffle(a) {
+  return [...a].sort(() => Math.random() - 0.5);
 }
 
-function buildVowelQuestions(count=5){
-  return shuffle(vowels).slice(0,count).map(v=>({
-    key:'vowel:'+v[0],
-    q:v[0],
-    speak:v[0],
-    sub:'教科書の説明に合うものは？',
-    a:v[1],
-    opts:shuffle([v[1],...shuffle(vowels.filter(x=>x[1]!==v[1]).map(x=>x[1])).slice(0,3)]),
-    note:'母音「'+v[0]+'」：'+v[1]
-  }));
-}
-
-function buildWordQuestions(count=5){
-  return shuffle(words).slice(0,count).map(w=>({
-    key:'word:'+w[0],
-    q:w[0],
-    speak:w[0],
-    sub:'日本語の意味を選ぼう',
-    a:w[1],
-    opts:shuffle([w[1],...shuffle(words.filter(x=>x[1]!==w[1]).map(x=>x[1])).slice(0,3)]),
-    note:w[0]+'（'+w[2]+'）＝ '+w[1]
-  }));
-}
-
-function buildPhraseQuestions(list, categoryLabel, count=5){
-  return shuffle(list).slice(0,Math.min(count,list.length)).map(item=>({
-    key:'phrase:'+item[0],
-    q:item[0],
-    speak:item[0],
-    sub:'['+categoryLabel+'] 日本語の意味を選ぼう',
-    a:item[1],
-    opts:shuffle([item[1],...shuffle(list.filter(x=>x[1]!==item[1]).map(x=>x[1])).slice(0,3)]),
-    note:item[0]+' ＝ '+item[1]
-  }));
-}
-
-function allQuestionPool(){
-  return [
-    ...buildLetterQuestions(29),
-    ...buildToneQuestions(6),
-    ...buildVowelQuestions(12),
-    ...buildWordQuestions(words.length),
-    ...buildPhraseQuestions(danangFood,'カフェ・食堂',danangFood.length),
-    ...buildPhraseQuestions(danangStay,'住まい・移動',danangStay.length)
-  ];
-}
-
-function makeQ(type){
-  if(type==='letters') return buildLetterQuestions(5);
-  if(type==='tones') return buildToneQuestions(5);
-  if(type==='vowels') return buildVowelQuestions(5);
-  if(type==='words') return buildWordQuestions(5);
-  if(type==='danang_food') return buildPhraseQuestions(danangFood,'カフェ・食堂',5);
-  if(type==='danang_stay') return buildPhraseQuestions(danangStay,'住まい・移動',5);
-  if(type==='review'){
-    const pool=allQuestionPool();
-    const matched=pool.filter(item=>state.weak.includes(item.key));
-    if(matched.length>0) return shuffle(matched).slice(0,5);
-    return shuffle([...buildToneQuestions(2),...buildWordQuestions(2),...buildPhraseQuestions(danangStay,'住まい・移動',1)]);
+function speakText(text) {
+  if (!('speechSynthesis' in window) || !text) {
+    showToast('このブラウザでは音声読み上げが利用できません');
+    return;
   }
-  return shuffle([
-    ...buildLetterQuestions(1),
-    ...buildToneQuestions(1),
-    ...buildVowelQuestions(1),
-    ...buildWordQuestions(1),
-    ...buildPhraseQuestions([...danangFood,...danangStay],'ダナン実戦',1)
-  ]);
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  u.rate = 0.88;
+  window.speechSynthesis.speak(u);
 }
 
-function startQuiz(type){
-  mode=type;
-  quiz=makeQ(type);
-  idx=0;
-  correct=0;
+function speakCurrent() {
+  if (currentSpeakText) speakText(currentSpeakText);
+}
+
+function startQuiz(mode) {
+  currentMode = mode;
+  currentStageObj = STAGES.find(s => s.id === mode) || null;
+  let pool = [];
+  let titleText = 'QUEST';
+
+  if (currentStageObj) {
+    titleText = currentStageObj.code + ' · ' + currentStageObj.title;
+    // 未習得を優先しつつ、足りなければ同ステージから補充して5問出題
+    const unm = currentStageObj.items.filter(it => !state.mastered.includes(it.id));
+    const mst = currentStageObj.items.filter(it => state.mastered.includes(it.id));
+    pool = [...shuffle(unm), ...shuffle(mst)].slice(0, 5);
+  } else if (mode === 'unmastered') {
+    titleText = '🎯 未習得ピンポイント攻略';
+    const unm = ALL_ITEMS.filter(it => !state.mastered.includes(it.id));
+    if (unm.length === 0) {
+      showToast('🎉 おめでとうございます！全100項目すでに習得済みです！');
+      pool = shuffle(ALL_ITEMS).slice(0, 5);
+    } else {
+      pool = shuffle(unm).slice(0, 5);
+    }
+  } else if (mode === 'review') {
+    titleText = '🔁 苦手ストック完全消化';
+    const wk = ALL_ITEMS.filter(it => state.weak.includes(it.id));
+    if (wk.length === 0) {
+      showToast('現在、苦手ストックは0問です！ランダム実戦を出題します');
+      pool = shuffle(ALL_ITEMS).slice(0, 5);
+    } else {
+      pool = shuffle(wk).slice(0, 5);
+    }
+  }
+
+  quiz = pool.map(it => ({
+    ...it,
+    optsShuffled: shuffle(it.opts)
+  }));
+  idx = 0;
+  correct = 0;
+
   document.getElementById('home').classList.add('hidden');
   document.getElementById('wordsView').classList.add('hidden');
   document.getElementById('play').classList.remove('hidden');
-  const titles={
-    letters:'WORLD 01 · 29文字の門',
-    tones:'WORLD 01 · 声調の塔',
-    vowels:'WORLD 01 · 母音の洞窟',
-    words:'WORLD 01 · 声調ことば図鑑',
-    mixed:'WORLD 01 · BOSS BATTLE',
-    danang_food:'WORLD 02 · カフェ・ローカル食堂',
-    danang_stay:'WORLD 02 · 住まい・Wi-Fi・移動',
-    review:'REVIEW QUEST · 苦手復習クエスト',
-    quick:'⚡ 10秒ミッション'
-  };
-  document.getElementById('questName').textContent=titles[type]||'QUEST';
+  document.getElementById('questName').textContent = titleText;
+  updateStageRemainBanner();
   renderQ();
 }
 
-function quickRun(){
-  mode='quick';
-  quiz=makeQ('mixed').slice(0,1);
-  idx=0;
-  correct=0;
+function quickRun() {
+  currentMode = 'quick';
+  currentStageObj = null;
+  const unm = ALL_ITEMS.filter(it => !state.mastered.includes(it.id));
+  const source = unm.length > 0 ? unm : ALL_ITEMS;
+  const pick = shuffle(source)[0];
+  quiz = [{ ...pick, optsShuffled: shuffle(pick.opts) }];
+  idx = 0;
+  correct = 0;
+
   document.getElementById('home').classList.add('hidden');
   document.getElementById('wordsView').classList.add('hidden');
   document.getElementById('play').classList.remove('hidden');
-  document.getElementById('questName').textContent='⚡ 10秒ミッション';
+  document.getElementById('questName').textContent = '⚡ 10秒クイックミッション';
+  updateStageRemainBanner();
   renderQ();
 }
 
-function renderQ(){
-  const q=quiz[idx];
-  document.getElementById('qprogress').style.width=(idx/quiz.length*100)+'%';
-  document.getElementById('qcount').textContent=(idx+1)+' / '+quiz.length;
-  document.getElementById('question').textContent=q.q;
-  document.getElementById('prompt').textContent=q.sub;
-  document.getElementById('feedback').innerHTML='';
-  document.getElementById('feedback').className='';
-  const nextBtn=document.getElementById('next');
+function updateStageRemainBanner() {
+  const el = document.getElementById('stageRemainInfo');
+  if (currentStageObj) {
+    const rem = currentStageObj.items.filter(it => !state.mastered.includes(it.id)).length;
+    el.textContent = rem === 0 ? 'このステージ制覇済 ✅' : 'このステージ残り：' + rem + '問';
+  } else {
+    const totalRem = GRAND_TOTAL - state.mastered.length;
+    el.textContent = '全クリまで残り：' + totalRem + '問';
+  }
+}
+
+function renderQ() {
+  const q = quiz[idx];
+  document.getElementById('qprogress').style.width = ((idx / quiz.length) * 100) + '%';
+  document.getElementById('qcount').textContent = (idx + 1) + ' / ' + quiz.length;
+  document.getElementById('question').textContent = q.q;
+  document.getElementById('prompt').textContent = q.sub;
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('feedback').className = '';
+
+  const nextBtn = document.getElementById('next');
   nextBtn.classList.add('hidden');
-  nextBtn.onclick=nextQuestion;
+  nextBtn.onclick = nextQuestion;
 
-  currentSpeakText=q.speak||'';
-  const speakBtn=document.getElementById('speakBtn');
-  if(currentSpeakText){
-    speakBtn.classList.remove('hidden');
-  }else{
-    speakBtn.classList.add('hidden');
-  }
+  currentSpeakText = q.speak || '';
+  const speakBtn = document.getElementById('speakBtn');
+  if (currentSpeakText) speakBtn.classList.remove('hidden');
+  else speakBtn.classList.add('hidden');
 
-  const box=document.getElementById('choices');
-  box.innerHTML='';
-  q.opts.forEach(o=>{
-    const b=document.createElement('button');
-    b.className='choice';
-    b.textContent=o;
-    b.onclick=()=>answer(b,o,q);
+  const box = document.getElementById('choices');
+  box.innerHTML = '';
+  q.optsShuffled.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.textContent = o;
+    b.onclick = () => answer(b, o, q);
     box.appendChild(b);
   });
 }
 
-function rewardForMode(m){
-  if(m==='mixed' || m==='review') return 25;
-  if(m==='danang_food' || m==='danang_stay') return 20;
-  if(m==='letters') return 10;
-  return 15;
-}
-
-function answer(btn,val,q){
-  if(document.querySelector('.choice:disabled'))return;
-  const ok=val===q.a;
-  document.querySelectorAll('.choice').forEach(b=>{
-    b.disabled=true;
-    if(b.textContent===q.a)b.classList.add('correct');
+function answer(btn, val, q) {
+  if (document.querySelector('.choice:disabled')) return;
+  const ok = val === q.a;
+  document.querySelectorAll('.choice').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.a) b.classList.add('correct');
   });
-  if(!ok)btn.classList.add('wrong');
+  if (!ok) btn.classList.add('wrong');
 
-  if(ok){
+  let newlyMastered = false;
+  if (ok) {
     correct++;
-    state.xp+=rewardForMode(mode);
+    const gain = q.xp || 15;
+    state.xp += gain;
     state.streak++;
-    state.best=Math.max(state.best,state.streak);
-    state.weak=state.weak.filter(k=>k!==q.key);
-  }else{
-    state.streak=0;
-    if(q.key && !state.weak.includes(q.key)){
-      state.weak.push(q.key);
+    state.best = Math.max(state.best, state.streak);
+    if (!state.mastered.includes(q.id)) {
+      state.mastered.push(q.id);
+      newlyMastered = true;
+    }
+    state.weak = state.weak.filter(k => k !== q.id);
+  } else {
+    state.streak = 0;
+    if (!state.weak.includes(q.id)) {
+      state.weak.push(q.id);
     }
   }
   state.done++;
   save();
+  updateStageRemainBanner();
 
-  const fb=document.getElementById('feedback');
-  fb.className='feedback '+(ok?'good':'bad');
-  fb.textContent=(ok?'正解！ +経験値':'惜しい！ 正解は「'+q.a+'」')+(q.note?'。'+q.note:'');
+  const totalRem = GRAND_TOTAL - state.mastered.length;
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+  const statusMsg = newlyMastered
+    ? `【新規習得！全クリまで残り ${totalRem} 項目】 `
+    : (ok ? '【正解！】 ' : `【惜しい！正解は「${q.a}」】 `);
+  fb.textContent = statusMsg + (q.note || '');
 
-  const nextBtn=document.getElementById('next');
+  const nextBtn = document.getElementById('next');
   nextBtn.classList.remove('hidden');
-  nextBtn.textContent=idx===quiz.length-1?'結果を見る →':'次の問題へ →';
+  nextBtn.textContent = idx === quiz.length - 1 ? '結果を見る →' : '次の問題へ →';
 }
 
-function nextQuestion(){
+function nextQuestion() {
   idx++;
-  if(idx>=quiz.length){
-    const bonus=correct*10;
-    state.xp+=bonus;
+  if (idx >= quiz.length) {
+    const bonus = correct * 10;
+    state.xp += bonus;
     save();
+    const totalRem = GRAND_TOTAL - state.mastered.length;
+    const pct = Math.round((state.mastered.length / GRAND_TOTAL) * 100);
+
     document.getElementById('speakBtn').classList.add('hidden');
-    document.getElementById('question').textContent=correct+'/'+quiz.length+' 正解！';
-    document.getElementById('prompt').textContent='クエスト終了 · ボーナス +'+bonus+' XP';
-    document.getElementById('choices').innerHTML='';
-    const fb=document.getElementById('feedback');
-    fb.className='feedback good';
-    fb.textContent='間違えた問題は「苦手ストック」に自動保存されます。反復してダナン実戦＆VNSに備えましょう！';
-    const nextBtn=document.getElementById('next');
+    document.getElementById('question').textContent = `${correct} / ${quiz.length} 正解！`;
+    document.getElementById('prompt').textContent = `クエスト完了 · ボーナス +${bonus} XP ｜ 総合到達度 ${pct}%`;
+    document.getElementById('choices').innerHTML = '';
+
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback good';
+    fb.textContent = totalRem === 0
+      ? '🎉 おめでとうございます！全100項目を完全制覇しました！ダナン生活も1級試験も自信を持って挑めます！'
+      : `現在の習得数：${state.mastered.length} / ${GRAND_TOTAL} 項目（完全制覇まであと ${totalRem} 項目）。引き続き未習得を潰していきましょう！`;
+
+    const nextBtn = document.getElementById('next');
     nextBtn.classList.remove('hidden');
-    nextBtn.textContent='もう一度挑戦';
-    nextBtn.onclick=()=>startQuiz(mode==='quick'?'mixed':mode);
-    document.getElementById('qprogress').style.width='100%';
-  }else{
+    nextBtn.textContent = '続けて挑戦する →';
+    nextBtn.onclick = () => {
+      if (currentMode === 'quick') quickRun();
+      else startQuiz(currentMode);
+    };
+    document.getElementById('qprogress').style.width = '100%';
+  } else {
     renderQ();
   }
 }
 
-function goHome(){
-  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+function goHome() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   document.getElementById('play').classList.add('hidden');
   document.getElementById('wordsView').classList.add('hidden');
   document.getElementById('home').classList.remove('hidden');
-  document.getElementById('next').onclick=nextQuestion;
+  document.getElementById('next').onclick = nextQuestion;
+  renderDashboard();
 }
 
-function buildAllEntries(){
-  const list=[];
-  words.forEach(w=>list.push({cat:'textbook',vn:w[0],ja:w[1],tag:w[2]}));
-  danangFood.forEach(f=>list.push({cat:'food',vn:f[0],ja:f[1],tag:f[2]}));
-  danangStay.forEach(s=>list.push({cat:'stay',vn:s[0],ja:s[1],tag:s[2]}));
-  return list;
-}
+function renderWordList(filter = 'all') {
+  let list = ALL_ITEMS;
+  if (filter === 'todo') list = ALL_ITEMS.filter(it => !state.mastered.includes(it.id));
+  if (filter === 'done') list = ALL_ITEMS.filter(it => state.mastered.includes(it.id));
+  if (filter === 'w1') list = ALL_ITEMS.filter(it => it.world === 1);
+  if (filter === 'w2') list = ALL_ITEMS.filter(it => it.world === 2);
+  if (filter === 'w3') list = ALL_ITEMS.filter(it => it.world === 3);
 
-function renderWordList(cat='all'){
-  const all=buildAllEntries();
-  const filtered=cat==='all'?all:all.filter(x=>x.cat===cat);
-  document.getElementById('wordList').innerHTML=filtered.map(item=>`
-    <div class="lesson-row">
-      <div>
-        <div class="word">${item.vn}</div>
-        <div>${item.ja}</div>
+  const box = document.getElementById('wordList');
+  if (list.length === 0) {
+    box.innerHTML = '<div class="tiny" style="padding:16px;text-align:center">該当する項目はありません。</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(it => {
+    const isDone = state.mastered.includes(it.id);
+    return `
+      <div class="lesson-row ${isDone ? 'mastered' : ''}">
+        <div>
+          <div class="word">${it.q}</div>
+          <div style="font-size:13px;color:#d8e6df;margin-top:2px">${it.a}</div>
+          <div class="tiny" style="margin-top:3px">${it.note}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="status-dot ${isDone ? 'done' : 'todo'}">${isDone ? '習得済 ✅' : '未習得'}</span>
+          ${it.speak ? `<button class="speak-btn" type="button" onclick="speakText(${JSON.stringify(it.speak)})">🔊 発音</button>` : ''}
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-        <span class="tag">${item.tag}</span>
-        <button class="speak-btn" type="button" onclick="speakText(${JSON.stringify(item.vn)})">🔊</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
-function filterWords(cat,el){
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  if(el) el.classList.add('active');
+function filterWords(cat, el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
   renderWordList(cat);
 }
 
-function showWords(){
+function showWords() {
   document.getElementById('home').classList.add('hidden');
   document.getElementById('play').classList.add('hidden');
   document.getElementById('wordsView').classList.remove('hidden');
-  document.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('active',i===0));
+  document.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
   renderWordList('all');
 }
 
-function resetData(){
-  if(confirm('このブラウザに保存された学習記録・苦手ストックを消去しますか？')){
-    localStorage.removeItem('vqState');
+function resetData() {
+  if (confirm('これまでの習得記録（全100項目の進捗・経験値）をすべてリセットしますか？')) {
+    localStorage.removeItem('tlvState_v1');
     location.reload();
   }
 }
